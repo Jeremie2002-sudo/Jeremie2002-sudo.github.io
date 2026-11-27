@@ -2742,12 +2742,118 @@
         </div>
       </article>
 
-      <!-- Wide, so the grid keeps no gaps: 01 and 02 each take a full row,
-           then 03-06 sit in pairs. The repository is private, so the card
-           links the case study and the live app only. -->
+      <!-- Two team builds from Masters' Union share the second row, so the
+           grid still has no gaps. Both repositories are private (Taskly's
+           is a teammate's), so these cards link the case study and the
+           live sites only. -->
+      <article class="cell rise" data-tilt>
+        <div class="cell-in">
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M96 60a36 36 0 1 1-12.5-27.3" stroke-width="3"/><path d="M86 16v18H68" stroke-width="3"/><path d="M47 40h18l10 10v30H47z" stroke-width="3"/><path d="M65 40v10h10" stroke-width="3"/><path d="M53 60h16M53 70h10" stroke-width="3.4"/></g><circle cx="96" cy="60" r="5" fill="currentColor"/></svg><div class="cell-top"><span class="num">02</span><span class="stack">Python · FastAPI · Claude API · Vercel</span></div>
+          <h3>WhyLoop <em>— An AI Performance Loop for Contact Centres</em></h3>
+          <p>
+            A customer asks to pay for a ₹3,900 phone in instalments. The agent says yes;
+            the system says no. The agent had followed the procedure page, and nobody had
+            updated the page when the bank raised the minimum. <b>It wasn't the agent. It
+            was the page.</b>
+          </p>
+          <p>
+            Four of us built WhyLoop around that case for the Applied AI Challenge at
+            Masters' Union: a fictional contact centre, on synthetic data. Two auditors
+            read each call, a rulebook that cites the procedure and an AI that must quote
+            the call, and a verdict goes out on its own only when <b>both agree</b>. My
+            part was product, data and evaluation.
+          </p>
+          <p class="aside">
+            Built with an AI pair-programmer (Claude Code), which wrote most of the code.
+            The case study says who did what.
+          </p>
+          <!-- The unseen-call run of 10 Nov 2026, as the product's live proof
+               page publishes it: 92 calls scored once, after the system was
+               frozen, with the answer key locked away from it. Every value is
+               from whyloop/public/data/site.json (eval.engines.combined and
+               eval.trust_gate, the "heldout" set). 75% is what the brief
+               asked for. The 15 held verdicts include both wrong ones. -->
+          <figure class="evi rise">
+            <figcaption><b></b> whyloop · unseen calls <em>scored once · 10 Nov</em></figcaption>
+            <div class="evi-body">
+              <span class="l" style="--i:0"><span class="q">92 calls it had never seen</span></span>
+              <span class="l" style="--i:1"><span class="q">system frozen, answers locked away</span></span>
+              <span class="l sp" style="--i:2"></span>
+              <span class="l" style="--i:3">  root cause   <span class="ok">90 of 92 right</span></span>
+              <span class="l" style="--i:4">  the brief    asked for 75%</span>
+              <span class="l sp" style="--i:5"></span>
+              <span class="l" style="--i:6">  both agree   77 sent · <span class="k">0 wrong</span></span>
+              <span class="l" style="--i:7">  they differ  15 to a person,</span>
+              <span class="l" style="--i:8">               with <span class="no">both misses</span></span>
+            </div>
+          </figure>
+
+          <div class="chips">
+            <span class="chip hot">90 of 92 unseen calls</span>
+            <span class="chip">Two keys before a verdict</span>
+            <span class="chip">Team of four</span>
+          </div>
+          <a class="visit" href="/whyloop.html">Case study <i>&#8594;</i></a><a class="visit" href="https://whyloop-three.vercel.app" target="_blank" rel="noopener">Live demo <i>&#8599;</i></a>
+        </div>
+      </article>
+
+      <article class="cell rise" data-tilt>
+        <div class="cell-in">
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="20" y="22" width="20" height="20" rx="5" stroke-width="3"/><path d="M25 32l4 4 7-9" stroke-width="3.4"/><path d="M50 32h48" stroke-width="3.4"/><rect x="20" y="52" width="20" height="20" rx="5" stroke-width="3"/><path d="M50 62h34" stroke-width="3.4"/><rect x="20" y="82" width="20" height="20" rx="5" stroke-width="3"/><path d="M50 92h22" stroke-width="3.4"/><path d="M96 70v22M85 81h22" stroke-width="4"/></g></svg><div class="cell-top"><span class="num">03</span><span class="stack">Python · FastAPI · SQLAlchemy · JavaScript</span></div>
+          <h3>Taskly <em>— An AI Task and Notes Manager</em></h3>
+          <p>
+            Most to-do apps help you write things down. Few help with what comes next.
+            Taskly was my team's final sprint at Masters' Union: one place to capture
+            thoughts, tasks and links, with AI that sorts them. Kunal Nath built the core
+            app; my part was the layer on top.
+          </p>
+          <p>
+            It answers two questions. <b>What do I do about this?</b> Nova, an assistant
+            you can talk or type to, a next-step card, triage, a focus timer and a weekly
+            review that writes itself. And <b>what did the AI just do?</b> A ledger of
+            every decision it makes, with one-click undo. All of it works without an AI key.
+          </p>
+          <p class="aside">
+            Built with Claude Code as a pair programmer. Deciding what to build, and why,
+            was the hard part.
+          </p>
+          <!-- A real run, 27 Nov 2026: the app's own quality check
+               (run_quality_check in app/boost.py, served at
+               GET /api/quality-check) on its 24 made-up notes with known
+               answers. It scores the built-in rules, the fallback used when
+               there is no model key; no model is called. The rules were not
+               tuned to the set, and the app lists every miss. -->
+          <figure class="evi rise">
+            <figcaption><b></b> taskly · quality check <em>real run · 27 Nov</em></figcaption>
+            <div class="evi-body">
+              <span class="l" style="--i:0"><span class="q">GET</span> /api/quality-check</span>
+              <span class="l" style="--i:1"><span class="q">built-in rules · 24 labelled notes</span></span>
+              <span class="l sp" style="--i:2"></span>
+              <span class="l" style="--i:3">  topic       88%</span>
+              <span class="l" style="--i:4">  priority    79%</span>
+              <span class="l" style="--i:5">  is a task   88%</span>
+              <span class="l sp" style="--i:6"></span>
+              <span class="l" style="--i:7">  all three   <span class="hl">17 of 24 · 71%</span></span>
+              <span class="l" style="--i:8">  <span class="k">every miss is listed in the app</span></span>
+            </div>
+          </figure>
+
+          <div class="chips">
+            <span class="chip hot">48 tests of mine</span>
+            <span class="chip">Two merged pull requests</span>
+            <span class="chip">Works with no AI key</span>
+          </div>
+          <a class="visit" href="https://life-inbox-1.vercel.app" target="_blank" rel="noopener">Live app <i>&#8599;</i></a>
+        </div>
+      </article>
+
+
+      <!-- Wide, so the grid keeps no gaps: 01 and 04 each take a full row,
+           and the rest sit in pairs (02-03, 05-06, 07-08). The repository
+           is private, so the card links the case study and the live app only. -->
       <article class="cell wide rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 16h40a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H36l-12 10V56h-4a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" stroke-width="3"/><path d="M24 30h32M24 42h20" stroke-width="3.4"/><rect x="62" y="62" width="44" height="42" rx="6" stroke-width="3"/><path d="M62 75h44" stroke-width="3"/><path d="M74 56v11M94 56v11" stroke-width="4"/><path d="M47 42C61 48 71 68 81 86" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="84" cy="90" r="5" fill="currentColor"/></svg><div class="cell-top"><span class="num">02</span><span class="stack">Python · FastAPI · Claude API · pytest</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 16h40a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H36l-12 10V56h-4a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" stroke-width="3"/><path d="M24 30h32M24 42h20" stroke-width="3.4"/><rect x="62" y="62" width="44" height="42" rx="6" stroke-width="3"/><path d="M62 75h44" stroke-width="3"/><path d="M74 56v11M94 56v11" stroke-width="4"/><path d="M47 42C61 48 71 68 81 86" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="84" cy="90" r="5" fill="currentColor"/></svg><div class="cell-top"><span class="num">04</span><span class="stack">Python · FastAPI · Claude API · pytest</span></div>
           <h3>Day 46 <em>— A Late-Payment Case Builder</em></h3>
           <p>
             A client pays late, and the whole deal lives in a WhatsApp chat. Day 46 reads
@@ -2796,7 +2902,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 54h96" stroke-width="3"/><path d="M50 54c15 3 26 17 45 38" stroke-width="5"/><path d="M100 58h6v30h-6" stroke-width="2.4"/><path d="M21 32l5 6 10-14" stroke-width="3.5"/><path d="M24 84l12 12M36 84l-12 12" stroke-width="3.5"/></g><circle cx="50" cy="54" r="4.5" fill="currentColor"/></svg><div class="cell-top"><span class="num">03</span><span class="stack">Python · asyncio · pytest · GitHub Actions</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 54h96" stroke-width="3"/><path d="M50 54c15 3 26 17 45 38" stroke-width="5"/><path d="M100 58h6v30h-6" stroke-width="2.4"/><path d="M21 32l5 6 10-14" stroke-width="3.5"/><path d="M24 84l12 12M36 84l-12 12" stroke-width="3.5"/></g><circle cx="50" cy="54" r="4.5" fill="currentColor"/></svg><div class="cell-top"><span class="num">05</span><span class="stack">Python · asyncio · pytest · GitHub Actions</span></div>
           <h3>PromptDrift <em>— Prompt Regression Testing</em></h3>
           <p>
             You tweak a prompt to fix one bad case, it works, you ship it — and three other
@@ -2840,7 +2946,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 20h44l20 20v60H28Z" stroke-width="3"/><path d="M72 20v20h20" stroke-width="3"/><path d="M39 52h28M39 63h20" stroke-width="3"/><path d="M39 76h26" stroke-width="7"/><circle cx="66" cy="72" r="23" stroke-width="5"/><path d="M83 89l16 16" stroke-width="8"/></g></svg><div class="cell-top"><span class="num">04</span><span class="stack">FastAPI · FAISS</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 20h44l20 20v60H28Z" stroke-width="3"/><path d="M72 20v20h20" stroke-width="3"/><path d="M39 52h28M39 63h20" stroke-width="3"/><path d="M39 76h26" stroke-width="7"/><circle cx="66" cy="72" r="23" stroke-width="5"/><path d="M83 89l16 16" stroke-width="8"/></g></svg><div class="cell-top"><span class="num">06</span><span class="stack">FastAPI · FAISS</span></div>
           <h3>Synapse <em>— Agentic RAG Assistant</em></h3>
           <p>
             BM25 and FAISS fused through Reciprocal Rank Fusion with LLM listwise reranking,
@@ -2902,7 +3008,7 @@
 
       <article class="cell rise" data-tilt id="work-more">
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 18h44v74l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6-7.3 6z" stroke-width="3"/><path d="M32 36h24M32 48h24M32 60h15" stroke-width="3.4"/><path d="M78 96V72M92 96V54M106 96V82" stroke-width="7"/><path d="M70 103h44" stroke-width="3"/></g></svg><div class="cell-top"><span class="num">05</span><span class="stack">Flask · SQLite · Docker</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 18h44v74l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6-7.3 6z" stroke-width="3"/><path d="M32 36h24M32 48h24M32 60h15" stroke-width="3.4"/><path d="M78 96V72M92 96V54M106 96V82" stroke-width="7"/><path d="M70 103h44" stroke-width="3"/></g></svg><div class="cell-top"><span class="num">07</span><span class="stack">Flask · SQLite · Docker</span></div>
           <h3>Ledgr <em>— AI Finance Manager</em></h3>
           <p>
             A full-stack finance tracker with dashboards, budgets and CSV import/export, plus
@@ -2943,7 +3049,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="80" width="62" height="24" rx="5" fill="currentColor"/><path d="M54 80V40" stroke-width="5"/><circle cx="54" cy="38" r="4" fill="currentColor"/><path d="M44.8 30.8a13 13 0 0 1 18.4 0" stroke-width="3.5"/><path d="M39.2 25.2a21 21 0 0 1 29.6 0" stroke-width="3.5"/><path d="M33.5 19.5a29 29 0 0 1 41 0" stroke-width="3.5"/><path d="M36 113q4-7 8 0t8 0t8 0t8 0" stroke-width="3"/></svg><div class="cell-top"><span class="num">06</span><span class="stack">SDR · RF and wireless systems</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="80" width="62" height="24" rx="5" fill="currentColor"/><path d="M54 80V40" stroke-width="5"/><circle cx="54" cy="38" r="4" fill="currentColor"/><path d="M44.8 30.8a13 13 0 0 1 18.4 0" stroke-width="3.5"/><path d="M39.2 25.2a21 21 0 0 1 29.6 0" stroke-width="3.5"/><path d="M33.5 19.5a29 29 0 0 1 41 0" stroke-width="3.5"/><path d="M36 113q4-7 8 0t8 0t8 0t8 0" stroke-width="3"/></svg><div class="cell-top"><span class="num">08</span><span class="stack">SDR · RF and wireless systems</span></div>
           <h3>Wireless Temperature Detection <em>— HackRF One</em></h3>
           <p>
             An RF prototype that pulls remotely transmitted temperature signals out of the air

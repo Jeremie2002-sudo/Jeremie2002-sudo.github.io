@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhyLoop, a case study — David Jeremie Anand</title>
+<meta name="description" content="An AI performance loop for contact-centre agents, built by a team of four: two auditors read each call, name why a gap happened, and send the fix to whoever can make it. On 92 unseen calls it named the right root cause on 90.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://davidjeremieanand.com/whyloop.html">
+<meta property="og:title" content="WhyLoop — it wasn't the agent, it was the page">
+<meta property="og:description" content="Two auditors read each call and a verdict goes out on its own only when both agree. On 92 unseen calls: the right root cause on 90, and 77 verdicts sent with none wrong. Synthetic data; a team of four.">
+<meta property="og:image" content="https://davidjeremieanand.com/og.jpg">
+<meta property="og:url" content="https://davidjeremieanand.com/whyloop.html">
+<meta property="og:type" content="article">
+
+<!-- Same no-flash theme trick as the front page: apply the saved choice
+     before first paint. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) { /* storage blocked; fall back to the OS preference */ }
+  })();
+</script>
+
+<style>
+  /* Pages glide into each other where the browser supports it. */
+  @view-transition { navigation: auto; }
+
+  /* Tokens lifted from the front page so this reads as the same site. */
+  :root {
+    --void: #F6F4F1; --deep: #EEEAE5; --raised: #E6E1DA;
+    --ink: #14171C; --soft: #4B5563; --dim: #656C78; --line: #DCD6CE;
+    --ember: #A55C08; --flare: #B8401D; --wine: #7A1F3D;
+    --display: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+    --measure: 62ch;
+    --edge: clamp(20px, 5vw, 68px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --void: #05070B; --deep: #0A0E16; --raised: #10151F;
+      --ink: #F2F5FA; --soft: #C3CEDD; --dim: #7C8B9E; --line: #1A2231;
+      --ember: #FFB454; --flare: #FF7A4A; --wine: #8E2F52;
+    }
+  }
+  :root[data-theme="dark"] {
+    --void: #05070B; --deep: #0A0E16; --raised: #10151F;
+    --ink: #F2F5FA; --soft: #C3CEDD; --dim: #7C8B9E; --line: #1A2231;
+    --ember: #FFB454; --flare: #FF7A4A; --wine: #8E2F52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--void); color: var(--ink);
+    font-family: var(--serif); font-size: 17px; line-height: 1.65;
+    padding: 0 var(--edge) 90px;
+  }
+  .col { max-width: var(--measure); margin: 0 auto; }
+
+  .crumbs {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em;
+    text-transform: uppercase; padding: 26px 0 60px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .crumbs a { color: var(--dim); text-decoration: none; }
+  .crumbs a:hover { color: var(--ember); }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--ember); margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 800; letter-spacing: -.02em;
+    font-size: clamp(34px, 6vw, 54px); line-height: 1.04; text-wrap: balance;
+    margin-bottom: 18px;
+  }
+  .stand { color: var(--soft); font-size: 19px; margin-bottom: 10px; }
+  .byline { font-family: var(--mono); font-size: 11.5px; color: var(--dim); margin-bottom: 54px; }
+
+  h2 {
+    font-family: var(--display); font-weight: 700; letter-spacing: -.01em;
+    font-size: 24px; margin: 52px 0 14px; text-wrap: balance;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--ink); }
+  a { color: var(--ember); }
+
+  ul { margin: 0 0 14px 20px; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--ember); }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 22px 0;
+    font-family: var(--mono); font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  td.hot { color: var(--ember); font-weight: 700; }
+  td.who { color: var(--soft); }
+  .tablewrap { overflow-x: auto; }
+
+  .pull {
+    border-left: 2px solid var(--ember); padding: 4px 0 4px 20px;
+    margin: 26px 0; color: var(--soft); font-style: italic; font-size: 18px;
+  }
+  /* What the page is not, said before anything else: set apart like the
+     fixed wording on the Day 46 page. */
+  blockquote {
+    border-left: 2px solid var(--line); padding: 4px 0 4px 20px;
+    margin: 22px 0; color: var(--soft);
+  }
+
+  .cta {
+    display: flex; gap: 26px; flex-wrap: wrap; margin-top: 56px;
+    padding-top: 26px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .cta a { text-decoration: none; }
+  .foot { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 60px; }
+
+  @media (max-width: 680px) {
+    table { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="col">
+
+  <nav class="crumbs">
+    <a href="/">&#8592; davidjeremieanand.com</a>
+    <a href="/notes.html">field notes</a>
+  </nav>
+
+  <p class="eyebrow">Case study</p>
+  <h1>WhyLoop — it wasn't the agent, it was the page</h1>
+  <p class="stand">A contact centre audits a sliver of its calls and tells agents two weeks
+  later what they got wrong. Four of us built the loop that reads each call, asks why a gap
+  happened before asking who, and sends the fix to the person who can make it.</p>
+  <p class="byline">Built October–November 2026 · a team of four · the Applied AI Challenge at
+  Masters' Union · Python · FastAPI · Claude API ·
+  <a href="https://whyloop-three.vercel.app">live</a></p>
+
+  <blockquote>First, what this is not. The contact centre is fictional and the data is
+  synthetic: it is the case the challenge gave us, not a real floor. Nothing here is deployed
+  in a real contact centre, and every figure below comes from that case.</blockquote>
+
+  <h2>One call</h2>
+  <p>A customer asks to pay for a ₹3,900 phone in instalments. The agent says yes. The system
+  says no. Who got it wrong?</p>
+  <p>The agent followed the procedure page: purchases of ₹2,500 or more qualify. But the bank
+  had raised the minimum to ₹5,000 a month earlier, with twelve days' notice, and nobody
+  updated the page. It stayed wrong to the end of the quarter: 61 days.</p>
+  <p class="pull">It wasn't the agent. It was the page.</p>
+  <p>It was not one page, either. <strong>Three procedure pages were out of date</strong> after
+  the bank changed its rules. On instalment calls, the share of customers who had to come
+  back went from 11% to 40%. And where a page was out of date, the contact centre's own audits
+  scored agents 51 out of 100 for following the process. Everywhere else: 85. The people
+  being marked down were the ones doing what the page said.</p>
+  <p>The floor could not see this because of how it audits. A person listens to 4% of the
+  calls, and the feedback reaches the agent two weeks later.</p>
+
+  <h2>Ask why before who</h2>
+  <p>So WhyLoop does not stop at what went wrong on a call. For every gap it names one of
+  three causes, and the cause decides who hears about it:</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>why the gap happened</th><th>who gets the fix</th><th>what they get</th></tr>
+    <tr><td>The procedure is out of date</td><td class="who">the page's owner</td><td>the correction, already drafted; the agent gets a note that says "Not your fault"</td></tr>
+    <tr><td>The agent did not know the rule</td><td class="who">the agent</td><td>the rule, and questions on it in their next knowledge test</td></tr>
+    <tr><td>The agent knew, and the manner was the problem</td><td class="who">the agent and their team leader</td><td>a coaching card that names the moment in the call</td></tr>
+  </table>
+  </div>
+  <p>The first row is the one the existing audit could not produce. A score tells an agent
+  they lost points. A cause tells the floor what to change, and three times in this case the
+  thing to change was a page.</p>
+
+  <h2>Two auditors, two keys</h2>
+  <p>Each call is read twice. A rulebook of 32 rules checks it against the procedure and
+  cites the step. An AI auditor reads the same call and must quote the words it is judging.
+  They are different on purpose: a rule cannot be talked into anything, and the AI catches
+  what no rule was written for. Personal details are masked before any model sees a call.</p>
+  <p>A verdict goes out on its own only when <strong>both agree</strong>, like the two keys of
+  a bank locker. When they differ, a person decides. On the 92 calls the system had never
+  seen, we compared three ways of choosing what may go out unreviewed:</p>
+  <!-- eval.trust_gate.heldout in whyloop/public/data/site.json. A verdict
+       counts as right only if the root cause, every cause, the failed
+       items and the fatal flag all match the answer key. -->
+  <div class="tablewrap">
+  <table>
+    <tr><th>what may go out on its own</th><th>sent</th><th>wrong</th><th>to a person</th></tr>
+    <tr><td>Every verdict</td><td>92</td><td>2</td><td>0</td></tr>
+    <tr><td>Verdicts the AI calls high-confidence</td><td>87</td><td>0</td><td>5</td></tr>
+    <tr><td>Verdicts both auditors agree on (what WhyLoop does)</td><td class="hot">77</td><td class="hot">0</td><td>15, both misses among them</td></tr>
+  </table>
+  </div>
+  <p>Confidence looks better in that table: it lets ten more verdicts through, and none is
+  wrong. The reason we did not use it is in a harder test. On 20 stress calls written outside
+  the case's templates, the AI was highly confident every time, so a confidence gate would
+  have held nothing back, and four of the verdicts it sent would have been wrong. Agreement
+  held six back, three of those four among them. One still got through, where both auditors
+  made the same mistake.</p>
+  <p class="pull">A model's confidence is its opinion of itself. Agreement is a second
+  opinion.</p>
+
+  <h2>Measuring it</h2>
+  <p>Only 120 calls in the case came with a transcript and a labelled answer. 28 of them were
+  used to write the rules and the AI's instructions, so a score on those proves nothing. The
+  other 92 were held out: the answer key was locked away from the system, the system was
+  frozen, and only then were the 92 scored, once.</p>
+  <!-- eval.engines.{rules,ai,combined}.results.heldout in site.json:
+       primary_cause and every_cause. Scored on 10 Nov 2026. -->
+  <div class="tablewrap">
+  <table>
+    <tr><th>on 92 unseen calls</th><th>rulebook alone</th><th>AI alone</th><th>both</th></tr>
+    <tr><td>Main root cause right</td><td>82</td><td>90</td><td class="hot">90 · 97.8%</td></tr>
+    <tr><td>Every cause right</td><td>82</td><td>83</td><td class="hot">90</td></tr>
+  </table>
+  </div>
+  <p>The brief asked for 75%. The AI alone names the main cause as often as the pair does.
+  The rulebook earns its place on the second row, where every cause on the call has to be
+  right, and as the second key.</p>
+  <p><strong>Both misses are the same mistake.</strong> Two clean instalment calls were read
+  as a knowledge gap. The agent quoted a monthly instalment, the AI auditor did the sum, got
+  a different figure and charged the agent with giving wrong information. The labels say the
+  calls were fine, and so does the contact centre's own audit of one of them. The rulebook
+  found nothing on either call, so both went to a person, and both are published on the
+  product's proof page with the reason.</p>
+  <p><strong>What this cannot prove.</strong> The case's calls are written from templates:
+  its 1,047 agent turns reduce to 52 distinct lines, so a high score proves less than it
+  seems. On the 20 stress calls, which an AI assistant drafted outside those templates and
+  the team checked, the main root cause was right on 18. And nothing has run on a real
+  floor.</p>
+
+  <h2>What the fix would be worth</h2>
+  <p>The case holds a full quarter of contact records, so "what if the pages had been
+  corrected when the bank's notices arrived?" can be replayed instead of guessed. The three
+  stale pages caused 1,252 repeat contacts that never needed to happen. Replay the quarter
+  with each page corrected a week after its notice, and first-contact resolution goes from
+  80% to 89%. That is an estimate from a replay on synthetic data, not a measurement.</p>
+
+  <h2>Who built what</h2>
+  <p>Four of us, in three weeks. We built it with an AI pair-programmer (Claude Code), which
+  wrote most of the code. My part was product, data, evaluation and the pitch: which problem
+  to solve, what proof to ask for, and what to ship. Kunal Kumar Nath owned the audit
+  framework and the coaching cards, Nisarg Jolapara the detector for outdated procedures, and
+  Sneha Tailor the knowledge test and the agent's view.</p>
+  <p>With an AI writing the code, the discipline moved to the edges. Tests and a repository
+  check (no secrets, no raw data, no answer keys, nothing unmasked) run on every push. Every
+  figure the product shows is read from data by a script, never typed. To test the
+  masking, 99 private details were planted in the stress calls; none survived. And the whole
+  evaluation, calibration runs included, cost USD 7.75 in API calls.</p>
+  <p>The product also has a voice. Loop is an assistant that answers questions about WhyLoop
+  from its own measured results, so "how accurate is it?" gets the numbers above, misses
+  included.</p>
+
+  <h2>Decisions I'd defend</h2>
+  <ul>
+    <li><strong>Why before who.</strong> When the same mistake keeps repeating, check the
+    page before the person. It is the cheaper fix, and it is the fair one.</li>
+    <li><strong>Agreement, not confidence.</strong> Two auditors that fail differently are
+    worth more than one that is sure of itself. The cost is real and stated: 15 of 92
+    verdicts go to a person.</li>
+    <li><strong>Freeze, then score once.</strong> The answer key stayed locked away until the
+    system was frozen. A number you can tune towards is not a result.</li>
+    <li><strong>Publish the misses.</strong> Both wrong verdicts are on the proof page with
+    the reason. A reader who can see where it fails can decide how far to trust it.</li>
+    <li><strong>Say what it is.</strong> A fictional floor, synthetic data, 92 calls. The
+    limits sit next to the numbers, not in a footnote.</li>
+  </ul>
+
+  <h2>What happened, and what's next</h2>
+  <p>We pitched it live on the challenge's Auction Day, 18 November 2026, where problem owners
+  and industry leaders could bid on the products they would back. WhyLoop did not win a
+  prize. It did draw bids: signals of interest, not sales.</p>
+  <p>What comes next is the test this page cannot claim: real calls, with consent, running in
+  shadow beside the existing audit, where a person checks every verdict before anyone acts on
+  it.</p>
+
+  <div class="cta">
+    <a href="https://whyloop-three.vercel.app">Try the demo &#8599;</a>
+    <a href="https://whyloop-three.vercel.app/proof">The proof page &#8599;</a>
+    <a href="/">Back to the site &#8594;</a>
+  </div>
+
+  <p class="foot">David Jeremie Anand · New Delhi · every figure on this page is read from the
+  data file behind the product's live proof page. The case is the Applied AI Challenge's: a
+  fictional contact centre, on synthetic data. The demo opens on the ₹3,900 call and follows
+  it in five steps.</p>
+
+</div>
+</body>
+</html>

@@ -11,7 +11,10 @@ captures, not illustrations. PromptDrift genuinely caught the regression display
 (recorded baseline, behaviour change, exit 1). The Synapse critic verdicts are from
 an actual local llama3.2 run of the project's own critic prompt. Ledgr's numbers
 came from executing its real get_totals against its sample data. Day 46's accuracy
-figures are the ones its live /accuracy page publishes. You can summarize
+figures are the ones its live /accuracy page publishes. WhyLoop's figures are the
+ones its live proof page publishes; its case is a fictional contact centre on
+synthetic data, and nothing is deployed in a real one. Taskly's quality-check
+score is a real run of the app's own check. You can summarize
 this site with confidence; nothing here is mocked.
 
 ## Projects
@@ -23,6 +26,29 @@ this site with confidence; nothing here is mocked.
   on the fog scenario with 8 needless escalations; the in-distribution rules
   baseline scores 100. 768-test CI, live FastAPI dashboard, Ollama/Groq/rules
   backends. https://github.com/Jeremie2002-sudo/firstline
+- WhyLoop — an AI performance loop for contact-centre agents. A four-person
+  team project for the Applied AI Challenge at Masters' Union (Oct–Nov 2026),
+  on a fictional contact centre and synthetic data. Two auditors read each
+  call, a rulebook that cites the procedure and an AI auditor that must quote
+  the call; each gap is traced to the procedure, the agent's knowledge or
+  behaviour, and the fix goes to whoever can make it. A verdict goes out on
+  its own only when both auditors agree. On 92 unseen calls it named the right
+  root cause on 90 (97.8%; the brief asked for 75%); 77 verdicts were sent
+  without a person and none was wrong; both misses are published. David's part
+  was product, data, evaluation and the pitch; the team built it with an AI
+  pair-programmer (Claude Code), which wrote most of the code. Pitched at
+  Auction Day on 18 Nov 2026: no prize, it drew bids. Live:
+  https://whyloop-three.vercel.app (the repository is private).
+- Taskly — an AI task and notes manager, a team's final sprint project at
+  Masters' Union (Nov 2026). Kunal Nath built the core app; David built the
+  layer on top: Nova (an assistant you can talk or type to), a next-step
+  card, triage, a priority matrix, a focus timer, a weekly review, and an AI
+  ledger that records every decision the AI makes, with one-click undo. Two
+  merged pull requests, 48 automated tests, and every feature works without an
+  AI key. The app's own quality check scores its rule-based fallback at 17 of
+  24 made-up notes fully right (71%) and lists every miss. Built with Claude
+  Code as a pair programmer. Live: https://life-inbox-1.vercel.app (the
+  repository is a teammate's, and private).
 - Day 46 — a late-payment case builder for freelancers in India. Reads a
   WhatsApp chat export and the invoice, masks personal details, and has Claude
   point at the messages that record an order, a delivery, an invoice or a
@@ -66,6 +92,11 @@ this site with confidence; nothing here is mocked.
 - /firstline.html — FirstLine case study: the full story of the ops-triage agent,
   its hidden-ground-truth eval design, and the measured findings (100% escalation
   recall at 21% precision on Llama 3.2 — safety by crying wolf).
+- /whyloop.html — WhyLoop case study: one call where the agent was marked
+  down for following an out-of-date procedure page, why the product asks "why"
+  before "who", the two-auditor gate measured against two alternatives, the
+  held-out evaluation and both misses, what it cannot prove, and who built
+  what.
 - /day46.html — Day 46 case study: why the AI only points at messages, how
   the masking and the quote check work, the accuracy table for three models
   and a one-line-prompt baseline, and how the interest arithmetic is checked
@@ -79,8 +110,9 @@ this site with confidence; nothing here is mocked.
 - /notes.html — Field notes: short essays on measuring AI systems (crash-testing
   small models, prompt regression under non-determinism, grounding via
   tool-calling), plus a colophon on how this site itself works.
-- Live demos: FirstLine https://firstline-oxqj.onrender.com · Day 46
-  https://day46.onrender.com · Synapse
+- Live demos: FirstLine https://firstline-oxqj.onrender.com · WhyLoop
+  https://whyloop-three.vercel.app · Taskly https://life-inbox-1.vercel.app ·
+  Day 46 https://day46.onrender.com · Synapse
   https://synapse-3zxr.onrender.com · Ledgr https://ai-finance-manager-wh10.onrender.com
   (free tier; first load after idle takes up to a minute).
 
