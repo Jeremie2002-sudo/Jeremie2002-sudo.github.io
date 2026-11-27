@@ -2135,80 +2135,6 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
   }
 
-  /* The seismograph. A day of real earthquakes as a drum trace above
-     the footer — the flat line is the planet holding still, the kicks
-     are it not holding still. startSeismo() unhides it only when the
-     USGS feed answers; no data, no instrument. */
-  .seismo { padding-top: 10px; }
-  .seismo[hidden] { display: none; }
-  .seismo svg {
-    display: block; width: 100%; height: 56px;
-    /* the pen rides the very edge of "now"; clipping half of it off
-       would read as a bug rather than a boundary */
-    overflow: visible;
-  }
-  .seismo path {
-    fill: none; stroke: var(--dim); stroke-width: 1;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  .seismo .seismo-peak { stroke: var(--ember); stroke-width: 1.4; }
-  .seismo .seismo-pen { stroke: var(--ember); stroke-width: 4; }
-  .seismo-note {
-    display: flex; flex-wrap: wrap; justify-content: space-between;
-    gap: 4px 24px; margin-top: 7px;
-    font-family: var(--mono); font-size: 11px; letter-spacing: .13em;
-    color: var(--dim);
-  }
-  .seismo-big { color: var(--soft); }
-  .seismo-big b { color: var(--ember); font-weight: 600; }
-  @media (max-width: 560px) {
-    .seismo svg { height: 44px; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    /* only the pen breathes — the trace is a finished record, not a
-       loading bar. no draw-on either: the record is already written. */
-    .seismo .seismo-pen { animation: seismo-pen 2.6s ease-in-out infinite; }
-  }
-  @keyframes seismo-pen { 50% { opacity: .3; } }
-
-  /* The barograph. Two days of Delhi surface pressure on the drum below
-     the quakes — the footer wall grows a second instrument. The trace is
-     the twice-daily atmospheric tide with the monsoon's slower swells on
-     top; startBaro() unhides it only when open-meteo answers. It shares
-     the seismo class family, so only the drum height is its own. */
-  .baro svg { height: 32px; }
-  @media (max-width: 560px) {
-    .baro svg { height: 28px; }
-  }
-
-  /* The station clock. The wall's third instrument, and the only one
-     with no feed to lose: sunrise and sunset are geometry, not news.
-     Midnight sits at the top like a shack's UTC clock, so the lit arc
-     hangs low through the face's own noon and the night wraps over
-     the crown, where the moon keeps its phase. It borrows the drums'
-     note typography; only the roundness is new. */
-  .stn { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; }
-  .stn svg { width: 104px; height: 104px; }
-  .stn .seismo-note { display: block; flex: 1 1 200px; min-width: 0; margin-top: 0; }
-  .stn .seismo-big { display: block; margin-bottom: 3px; }
-  /* butt caps: day and night meet at sunrise and sunset exactly,
-     instead of two round noses overlapping the boundary */
-  .stn .stn-night { stroke: var(--line); stroke-width: 1.5; stroke-linecap: butt; }
-  .stn .stn-day { stroke: var(--ember); stroke-width: 2.5; stroke-linecap: butt; opacity: .8; }
-  .stn .stn-mark { stroke: var(--ember); stroke-width: 1; }
-  .stn .stn-hand { stroke: var(--soft); stroke-width: 1.4; }
-  .stn .stn-hub { fill: var(--ember); }
-  .stn .stn-face line { stroke: var(--line); }
-  .stn text {
-    font-family: var(--mono); font-size: 7px; letter-spacing: .06em;
-    fill: var(--dim);
-  }
-  .stn .stn-moon-rim { fill: none; stroke: var(--dim); stroke-width: .7; opacity: .45; }
-  .stn .stn-moon-lit { fill: var(--soft); stroke: none; opacity: .75; }
-  @media (max-width: 560px) {
-    .stn svg { width: 88px; height: 88px; }
-  }
-
   /* The wavelength tuner. The ribbon is the visible spectrum itself —
      the one place literal colours are the honest choice, because these
      ARE the wavelengths; painting them with theme tokens would be a
@@ -2409,7 +2335,7 @@
   }
 
   @media print {
-    nav, .theme, .progress, .smeter, .seismo, .tuner, .qsl, .skyline, #voyager, #term, .grain, #shader, #motes,
+    nav, .theme, .progress, .smeter, .tuner, .qsl, .skyline, #voyager, #term, .grain, #shader, #motes,
     .cue, .wf-write, .scene, .vig, .grad, .marquee, #wf-layer, #glow, #hero-rain, #hero-sky,
     .pipe, .constellation, .sky-day, .sky-night,
     #wf-close-layer, .scene-card, .scene-open { display: none !important; }
@@ -3518,56 +3444,6 @@
   </section>
 
 </main>
-
-<!-- A drum recorder for the whole planet: the last 24 hours of M4.5+
-     earthquakes, drawn by startSeismo() from the USGS day feed. Stays
-     hidden until real data arrives — no feed, no instrument. -->
-<aside class="seismo wrap" id="seismo" hidden aria-label="Seismograph: the last 24 hours of earthquakes">
-  <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="seismo-base" d="" vector-effect="non-scaling-stroke"></path>
-    <path class="seismo-peak" d="" vector-effect="non-scaling-stroke"></path>
-    <path class="seismo-pen" d="" vector-effect="non-scaling-stroke"></path>
-  </svg>
-  <p class="seismo-note">
-    <span class="seismo-big" id="seismo-big"></span>
-    <span class="seismo-cap">seismograph · every M4.5+ on Earth, past 24 hours · usgs</span>
-  </p>
-</aside>
-
-<!-- A barograph under the quake drum: 48 hours of real Delhi surface
-     pressure, drawn by startBaro() from open-meteo. Same rule as its
-     sibling — no feed, no instrument. -->
-<aside class="seismo baro wrap" id="baro" hidden aria-label="Barograph: 48 hours of Delhi surface pressure">
-  <svg viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="baro-trace" d="" vector-effect="non-scaling-stroke"></path>
-    <path class="seismo-pen" d="" vector-effect="non-scaling-stroke"></path>
-  </svg>
-  <p class="seismo-note">
-    <span class="seismo-big" id="baro-big"></span>
-    <span class="seismo-cap">barograph · Delhi surface pressure, past 48 hours · open-meteo</span>
-  </p>
-</aside>
-
-<!-- The station clock. Third instrument on the wall and the only one
-     that needs no feed: where today's light begins and ends is pure
-     geometry — Delhi's latitude against the sun's declination, with
-     IST a fixed UTC+5:30 and no DST to complicate the day. startClock()
-     computes it and unhides the face. -->
-<aside class="seismo stn wrap" id="stn" hidden aria-label="Station clock: today's Delhi daylight on a 24-hour dial">
-  <svg viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-    <g class="stn-face" id="stn-face"></g>
-    <path class="stn-night" id="stn-night" d=""></path>
-    <path class="stn-day" id="stn-day" d=""></path>
-    <path class="stn-mark" id="stn-mark" d=""></path>
-    <g id="stn-moon"></g>
-    <line class="stn-hand" id="stn-hand" x1="52" y1="52" x2="52" y2="23"></line>
-    <circle class="stn-hub" cx="52" cy="52" r="1.7"></circle>
-  </svg>
-  <p class="seismo-note">
-    <span class="seismo-big" id="stn-big"></span>
-    <span class="seismo-cap">station clock · Delhi's daylight, computed not fetched · IST</span>
-  </p>
-</aside>
 
 <footer class="wrap">
   <span>David Jeremie Anand · New Delhi, India</span>
@@ -6052,267 +5928,16 @@
   }
 
   /* ==================================================================
-     SEISMOGRAPH
-     A drum recorder for the whole planet, parked above the footer:
-     every M4.5+ earthquake USGS logged in the last 24 hours, time
-     running left to right, each arrival kicking the pen by magnitude.
-     The day's largest is inked in ember and named below the strip.
-     One fetch on load, ten minutes of session cache, no polling; a
-     failed feed leaves no instrument at all, and an empty one still
-     draws — a flat line is a real reading too.
-     ================================================================== */
-
-  function startSeismo() {
-    var box = document.getElementById("seismo");
-    if (!box || !window.fetch) return;
-    var base = box.querySelector(".seismo-base");
-    var peak = box.querySelector(".seismo-peak");
-    var pen = box.querySelector(".seismo-pen");
-    var slot = document.getElementById("seismo-big");
-    if (!base || !peak || !pen || !slot) return;
-
-    var W = 1000, MID = 30, DAY = 864e5;
-
-    /* Magnitude is already log-energy — one whole step is ~32x — so a
-       gentle power curve on top is enough: an M4.5 stays a flick, an
-       M7 fills the drum. Clamped where the paper runs out. */
-    function throwPx(m) {
-      var n = (Math.min(m, 8) - 4.4) / 3.6;
-      if (n < 0) n = 0;
-      return 2 + 24 * Math.pow(n, 1.6);
-    }
-
-    function f1(v) { return Math.round(v * 10) / 10; }
-
-    function draw(evs) {
-      var now = Date.now(), list = [], i, e, amp;
-      for (i = 0; i < evs.length; i++) {
-        e = evs[i];
-        if (typeof e.m !== "number" || typeof e.t !== "number") continue;
-        if (e.t > now || now - e.t > DAY) continue;
-        amp = throwPx(e.m);
-        list.push({
-          x: (1 - (now - e.t) / DAY) * W,
-          amp: amp,
-          /* bigger events ring longer — the coda scales with the throw */
-          span: 10 + amp * .55,
-          m: e.m, t: e.t, place: e.place || ""
-        });
-      }
-
-      /* The trace is a function of x: silence until each arrival, then
-         a sharp onset ringing down — cos for the wiggle, exp for the
-         coda. Overlapping events sum, which is what a real drum does;
-         the clamp is the pen hitting the edge of the paper. */
-      function yAt(x) {
-        var y = MID, k, u;
-        for (k = 0; k < list.length; k++) {
-          u = (x - list[k].x) / list[k].span;
-          if (u >= 0 && u <= 1)
-            y -= list[k].amp * Math.cos(u * 16) * Math.exp(-u * 4);
-        }
-        return y < 1 ? 1 : y > 59 ? 59 : y;
-      }
-
-      /* Half-unit sampling, flat runs collapsed to H — the baseline is
-         most of the day and does not need spelling out point by point. */
-      function seg(from, to) {
-        var d = "M" + f1(from) + " " + f1(yAt(from));
-        var flat = false, x, y;
-        for (x = from + .5; x <= to; x += .5) {
-          y = yAt(x);
-          if (Math.abs(y - MID) < .01) { flat = true; continue; }
-          if (flat) { d += "H" + f1(x - .5); flat = false; }
-          d += "L" + f1(x) + " " + f1(y);
-        }
-        if (flat) d += "H" + f1(to);
-        return d;
-      }
-
-      var bigE = null;
-      for (i = 0; i < list.length; i++) if (!bigE || list[i].m > bigE.m) bigE = list[i];
-
-      var dBase, dPeak = "";
-      if (!bigE) {
-        dBase = seg(0, W);
-      } else {
-        /* the largest event's window goes to the ember path; the base
-           trace steps over it so the two colours never double-strike */
-        var lo = Math.floor(bigE.x * 2) / 2;
-        var hi = Math.ceil(Math.min(W, bigE.x + bigE.span) * 2) / 2;
-        if (lo < 0) lo = 0;
-        dBase = "";
-        if (lo >= 1) dBase += seg(0, lo);
-        if (W - hi >= 1) dBase += (dBase ? " " : "") + seg(hi, W);
-        dPeak = seg(lo, hi);
-      }
-
-      base.setAttribute("d", dBase);
-      if (dPeak) peak.setAttribute("d", dPeak);
-      /* the pen rides at "now" — the right edge, wherever the trace
-         happens to be when the drum reaches it */
-      pen.setAttribute("d", "M" + W + " " + f1(yAt(W)) + "h.01");
-
-      slot.textContent = "";
-      if (bigE) {
-        var b = document.createElement("b");
-        b.textContent = "M" + bigE.m.toFixed(1);
-        slot.appendChild(b);
-        /* usgs writes "270 km SSE of Dunhuang, China" — the distance
-           prefix is for seismologists; the name is for everyone */
-        var pl = bigE.place.replace(/^\s*\d+\s*km\s+[A-Z]{1,3}\s+of\s+/, "");
-        var min = Math.round((now - bigE.t) / 6e4);
-        var when = min < 1 ? "just now"
-          : min < 60 ? min + "m ago"
-          : Math.round(min / 60) + "h ago";
-        slot.appendChild(document.createTextNode((pl ? " · " + pl : "") + " · " + when));
-      } else {
-        slot.appendChild(document.createTextNode("a quiet day, seismically"));
-      }
-      box.hidden = false;
-    }
-
-    var c = null;
-    try { c = JSON.parse(sessionStorage.getItem("dja-quakes") || "null"); } catch (e) {}
-    if (c && c.evs && Date.now() - c.t < 6e5) { draw(c.evs); return; }
-    fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson")
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) {
-        if (!j || !j.features || typeof j.features.length !== "number") return;
-        var evs = [], i, p;
-        for (i = 0; i < j.features.length; i++) {
-          p = j.features[i] && j.features[i].properties;
-          if (p && typeof p.mag === "number" && typeof p.time === "number")
-            evs.push({ m: p.mag, t: p.time, place: p.place || "" });
-        }
-        try { sessionStorage.setItem("dja-quakes", JSON.stringify({ t: Date.now(), evs: evs })); } catch (e) {}
-        draw(evs);
-      })["catch"](function () { /* no feed, no instrument */ });
-  }
-
-  /* ==================================================================
-     BAROGRAPH
-     A second pen on the observatory wall: 48 hours of Delhi surface
-     pressure under the quake strip. No animation — a barograph trace
-     is a record, already written. One fetch on load, thirty minutes
-     of session cache, no polling; a failed feed leaves no instrument,
-     and a dead-calm two days still draws a line worth reading.
-     ================================================================== */
-
-  function startBaro() {
-    var box = document.getElementById("baro");
-    if (!box || !window.fetch) return;
-    var trace = box.querySelector(".baro-trace");
-    var pen = box.querySelector(".seismo-pen");
-    var slot = document.getElementById("baro-big");
-    if (!trace || !pen || !slot) return;
-
-    var W = 1000, TOP = 3, BOT = 33;
-
-    function f1(v) { return Math.round(v * 10) / 10; }
-
-    /* hrs: [{t: epoch ms, p: hPa}]. Keeps the trailing 49 hourly
-       samples up to "now" — 49 fence posts make a 48-hour span —
-       then draws and unhides. Exposed as window.__baro for
-       deterministic testing: hand it a fabricated list, read the
-       paths and note back. */
-    function draw(hrs) {
-      if (!hrs || typeof hrs.length !== "number") return;
-      var now = Date.now(), list = [], i;
-      for (i = 0; i < hrs.length; i++) {
-        if (!hrs[i] || typeof hrs[i].t !== "number" || typeof hrs[i].p !== "number") continue;
-        if (hrs[i].t > now) continue;   /* forecast hours are not a record yet */
-        list.push(hrs[i]);
-      }
-      list.sort(function (a, b) { return a.t - b.t; });
-      if (list.length > 49) list = list.slice(list.length - 49);
-      if (list.length < 2) return;      /* one point is not a trace */
-
-      var lo = list[0].p, hi = lo, t0 = list[0].t, t1 = list[list.length - 1].t;
-      for (i = 1; i < list.length; i++) {
-        if (list[i].p < lo) lo = list[i].p;
-        if (list[i].p > hi) hi = list[i].p;
-      }
-      if (t1 <= t0) return;
-
-      /* Autoscale to the window's own extremes. Delhi's whole 48-hour
-         story — the pressure tide, a monsoon low walking through —
-         lives inside a handful of hPa; on any absolute scale that is
-         a flatline. Two hPa of padding keeps the ink off the paper's
-         edges and makes dead-calm weather a centred line instead of a
-         divide by zero. */
-      var pad = 2, span = (hi + pad) - (lo - pad);
-      function yOf(p) { return TOP + ((hi + pad) - p) / span * (BOT - TOP); }
-      function xOf(t) { return (t - t0) / (t1 - t0) * W; }
-
-      var d = "";
-      for (i = 0; i < list.length; i++)
-        d += (i ? "L" : "M") + f1(xOf(list[i].t)) + " " + f1(yOf(list[i].p));
-      trace.setAttribute("d", d);
-      /* the same pen as the seismograph, riding the same "now" edge */
-      pen.setAttribute("d", "M" + W + " " + f1(yOf(list[list.length - 1].p)) + "h.01");
-
-      slot.textContent = "";
-      var b = document.createElement("b");
-      b.textContent = list[list.length - 1].p.toFixed(1) + " hPa";
-      slot.appendChild(b);
-      slot.appendChild(document.createTextNode(
-        " · 48h span " + lo.toFixed(1) + "-" + hi.toFixed(1)));
-      box.hidden = false;
-    }
-
-    window.__baro = draw;
-
-    var c = null;
-    try { c = JSON.parse(sessionStorage.getItem("dja-baro") || "null"); } catch (e) {}
-    if (c && c.hrs && Date.now() - c.t < 18e5) { draw(c.hrs); return; }
-    /* unixtime, not iso8601: an offset-less "2026-08-24T13:00" parses
-       as LOCAL time in modern engines, which would slide the window by
-       the visitor's UTC offset. Epoch seconds have no such opinion. */
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21" +
-          "&hourly=surface_pressure&past_days=2&forecast_days=1&timeformat=unixtime")
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) {
-        var h = j && j.hourly;
-        if (!h || !h.time || !h.surface_pressure) return;
-        var hrs = [], i, n = Math.min(h.time.length, h.surface_pressure.length);
-        for (i = 0; i < n; i++)
-          if (typeof h.time[i] === "number" && typeof h.surface_pressure[i] === "number")
-            hrs.push({ t: h.time[i] * 1e3, p: h.surface_pressure[i] });
-        try { sessionStorage.setItem("dja-baro", JSON.stringify({ t: Date.now(), hrs: hrs })); } catch (e) {}
-        draw(hrs);
-      })["catch"](function () { /* no feed, no instrument */ });
-  }
-
-  /* ==================================================================
-     STATION CLOCK
-     The wall's third instrument, and the only one with nothing to
-     fetch: where today's light begins and ends is geometry — Delhi's
+     SUN TIMES
+     Where today's light begins and ends over Delhi is geometry — the
      latitude against the sun's declination — and IST is a fixed
      UTC+5:30 with no DST, so one arithmetic pass covers the whole
-     day. A 24-hour dial, midnight at the top like a shack's UTC
-     clock: the lit arc hangs low through the face's own noon, night
-     wraps over the crown, and the hand makes one turn per day.
+     day. Nothing is drawn; the terminal's `sun` command reads this.
      ================================================================== */
 
-  function startClock() {
-    var box = document.getElementById("stn");
-    if (!box) return;
-    var face = document.getElementById("stn-face");
-    var dayP = document.getElementById("stn-day");
-    var nightP = document.getElementById("stn-night");
-    var markP = document.getElementById("stn-mark");
-    var moonG = document.getElementById("stn-moon");
-    var hand = document.getElementById("stn-hand");
-    var slot = document.getElementById("stn-big");
-    if (!face || !dayP || !nightP || !markP || !hand || !slot) return;
-
-    var NS = "http://www.w3.org/2000/svg";
+  function startSun() {
     var D2R = Math.PI / 180;
     var LAT = 28.61, LON = 77.21, IST = 198e5; /* +5:30 — fixed, no DST */
-    var CX = 52, CY = 52, R = 36;
-
-    function f2(v) { return Math.round(v * 100) / 100; }
 
     /* NOAA "General Solar Position Calculations" (gml.noaa.gov/grad/
        solcalc — the Meeus ch.25 truncation): equation of time in
@@ -6352,124 +5977,23 @@
       return 720 - 4 * LON + 330 - s.eq + sign * Math.acos(x) * 4 / D2R;
     }
 
-    function pt(min, rad) {
-      /* midnight at top, clockwise — one lap is one day */
-      var a = min / 1440 * 2 * Math.PI;
-      return { x: CX + rad * Math.sin(a), y: CY - rad * Math.cos(a) };
-    }
-    function arc(from, to, rad) {
-      var a = pt(from, rad), b = pt(to, rad);
-      var large = ((to - from) % 1440 + 1440) % 1440 > 720 ? 1 : 0;
-      return "M" + f2(a.x) + " " + f2(a.y)
-        + "A" + rad + " " + rad + " 0 " + large + " 1 " + f2(b.x) + " " + f2(b.y);
-    }
     function hm(min) {
       var m = ((Math.round(min) % 1440) + 1440) % 1440;
       var h = (m - m % 60) / 60; m %= 60;
       return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
     }
 
-    /* face furniture: 24 hour ticks and the four cardinal digits */
-    var i, el, p1, p2;
-    for (i = 0; i < 24; i++) {
-      p1 = pt(i * 60, R - 2.5); p2 = pt(i * 60, R);
-      el = document.createElementNS(NS, "line");
-      el.setAttribute("x1", f2(p1.x)); el.setAttribute("y1", f2(p1.y));
-      el.setAttribute("x2", f2(p2.x)); el.setAttribute("y2", f2(p2.y));
-      face.appendChild(el);
-    }
-    var NUMS = ["00", "06", "12", "18"];
-    for (i = 0; i < 4; i++) {
-      p1 = pt(i * 360, R + 9.5);
-      el = document.createElementNS(NS, "text");
-      el.setAttribute("x", f2(p1.x)); el.setAttribute("y", f2(p1.y + 2.5));
-      el.setAttribute("text-anchor", "middle");
-      el.textContent = NUMS[i];
-      face.appendChild(el);
-    }
-
-    /* The moon on this dial is an emblem, not a position: a defensible
-       moonrise needs a real lunar ephemeris — dozens of periodic terms
-       plus horizontal parallax — and a mean-longitude shortcut can
-       miss the horizon by half an hour, which fails the house rule of
-       real math or nothing. So the phase sits in the dial's night
-       instead, the desk moon's two-arc construction rebuilt from
-       __moon's own numbers: cos(2π·age/syn) = 1 − 2·illumination. */
-    if (moonG && typeof window.__moon === "function") {
-      var mo = window.__moon();
-      var MR = 4.2, mcy = CY - 16;
-      var rim = document.createElementNS(NS, "circle");
-      rim.setAttribute("cx", CX); rim.setAttribute("cy", mcy); rim.setAttribute("r", MR);
-      rim.setAttribute("class", "stn-moon-rim");
-      moonG.appendChild(rim);
-      var frac = mo.illumination / 100;
-      if (frac >= .02) {
-        var term = MR * (1 - 2 * frac);
-        var lsw = mo.waxing ? 1 : 0;
-        var tsw = term > 0 ? (mo.waxing ? 0 : 1) : (mo.waxing ? 1 : 0);
-        var lit = document.createElementNS(NS, "path");
-        lit.setAttribute("d", "M" + CX + " " + (mcy - MR)
-          + "A" + MR + " " + MR + " 0 0 " + lsw + " " + CX + " " + (mcy + MR)
-          + "A" + f2(Math.abs(term)) + " " + MR + " 0 0 " + tsw + " " + CX + " " + (mcy - MR) + "Z");
-        lit.setAttribute("class", "stn-moon-lit");
-        moonG.appendChild(lit);
-      }
-      var mt = document.createElementNS(NS, "title");
-      mt.textContent = mo.name + " · " + mo.illumination + "% lit";
-      moonG.appendChild(mt);
-    }
-
-    function draw(ms) {
+    /* Computes for any moment — headless checks hand this a fixed
+       timestamp and read the times back. */
+    window.__sun = function (ms) {
+      if (typeof ms !== "number") ms = Date.now();
       var mid = Math.floor((ms + IST) / 864e5) * 864e5 - IST;
       var rise = edge(mid, edge(mid, 720, -1), -1);
       var set = edge(mid, edge(mid, 720, 1), 1);
-      var nowMin = (ms - mid) / 6e4;
-      dayP.setAttribute("d", arc(rise, set, R));
-      nightP.setAttribute("d", arc(set, rise, R));
-      /* rise and set cross the ring as ember ticks — the lit arc's
-         ends become marks you can read against the digits */
-      var a1 = pt(rise, R - 3.5), b1 = pt(rise, R + 3.5);
-      var a2 = pt(set, R - 3.5), b2 = pt(set, R + 3.5);
-      markP.setAttribute("d",
-        "M" + f2(a1.x) + " " + f2(a1.y) + "L" + f2(b1.x) + " " + f2(b1.y)
-        + "M" + f2(a2.x) + " " + f2(a2.y) + "L" + f2(b2.x) + " " + f2(b2.y));
-      var tip = pt(nowMin, R - 7);
-      hand.setAttribute("x2", f2(tip.x));
-      hand.setAttribute("y2", f2(tip.y));
-
       var dl = Math.round(set - rise);
       var len = (dl - dl % 60) / 60 + "h " + (dl % 60 < 10 ? "0" : "") + dl % 60 + "m";
-      slot.textContent = "";
-      var br = document.createElement("b"); br.textContent = hm(rise);
-      var bs = document.createElement("b"); bs.textContent = hm(set);
-      slot.appendChild(br);
-      slot.appendChild(document.createTextNode(" → "));
-      slot.appendChild(bs);
-      slot.appendChild(document.createTextNode(" · " + len + " of light"));
-      return {
-        rise: hm(rise), set: hm(set), noon: hm((rise + set) / 2), len: len,
-        riseMin: rise, setMin: set, angle: nowMin / 1440 * 360
-      };
-    }
-
-    /* Draws for any moment — headless checks hand this a fixed
-       timestamp and read the dial back. */
-    window.__clock = function (ms) {
-      return draw(typeof ms === "number" ? ms : Date.now());
+      return { rise: hm(rise), set: hm(set), noon: hm((rise + set) / 2), len: len };
     };
-
-    draw(Date.now());
-    box.hidden = false;
-
-    /* One discrete attribute write a minute is a reading changing,
-       not motion: no rAF, no easing, no CSS animation to disable —
-       so it ticks under prefers-reduced-motion too. Freezing the
-       hand would make this the wall's only wrong instrument. Hidden
-       tabs skip the write and catch up the moment they return. */
-    setInterval(function () { if (!document.hidden) draw(Date.now()); }, 6e4);
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) draw(Date.now());
-    });
   }
 
   /* ==================================================================
@@ -6986,7 +6510,7 @@
     var dis = document.getElementById("skyline-x");
     if (!bar || !txt || !dis || !window.fetch) return;
 
-    var TTL = 18e5;   /* the same half-hour the barometer keeps */
+    var TTL = 18e5;   /* half an hour */
     var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
                   "jul", "aug", "sep", "oct", "nov", "dec"];
 
@@ -7222,7 +6746,7 @@
      Ham stations close a contact by mailing a card that confirms it
      happened. Same ritual here for a visit: the qsl press builds one
      SVG from what the page already knows — the clock, the tuner, the
-     instruments' own caches — painted in whatever colours the site
+     weather's own cache — painted in whatever colours the site
      is wearing this instant, and hands it over as a download. Pure
      client-side; nothing fetched, nothing sent, nothing invented.
      DJA is a pair of initials, not a licence, and the card carries
@@ -7307,9 +6831,9 @@
       var moonName = frac > .98 ? "full moon" : frac < .02 ? "new moon" :
         (waxing ? "waxing " : "waning ") + (frac > .53 ? "gibbous" : frac < .47 ? "crescent" : "half moon");
 
-      /* Conditions at this end, from the instruments' own caches —
-         each line only if its instrument actually read something this
-         session. An offline instrument is an absent line, not a guess. */
+      /* Conditions at this end, from the weather's own cache — the line
+         appears only if a verdict was actually read. No reading is an
+         absent line, not a guess. */
       var cond = [];
       var wc = null;
       try { wc = JSON.parse(localStorage.getItem("wx-delhi") || "null"); } catch (eW) {}
@@ -7320,33 +6844,6 @@
           ? "rain" : (wc.code === 2 || wc.code === 3 || wc.code === 45 || wc.code === 48) ? "cloud" : "clear";
         cond.push("wx: " + kind + " over delhi (wmo " + wc.code + ")");
       }
-      var bc = null;
-      try { bc = JSON.parse(sessionStorage.getItem("dja-baro") || "null"); } catch (eB) {}
-      if (bc && bc.hrs && bc.hrs.length) {
-        /* last hour at or before `when` — the cache carries forecast
-           hours too, and a card must not read the future */
-        var bp = null, bi;
-        for (bi = 0; bi < bc.hrs.length; bi++)
-          if (typeof bc.hrs[bi].p === "number" && bc.hrs[bi].t <= d.getTime()) bp = bc.hrs[bi].p;
-        if (bp !== null) cond.push("baro: " + bp.toFixed(1) + " hPa on the drum");
-      }
-      var qc = null;
-      try { qc = JSON.parse(sessionStorage.getItem("dja-quakes") || "null"); } catch (eQ) {}
-      if (qc && qc.evs && qc.evs.length) {
-        var big = null, qi, qe;
-        for (qi = 0; qi < qc.evs.length; qi++) {
-          qe = qc.evs[qi];
-          if (typeof qe.m !== "number" || typeof qe.t !== "number") continue;
-          if (qe.t > d.getTime() || d.getTime() - qe.t > 864e5) continue;
-          if (!big || qe.m > big.m) big = qe;
-        }
-        if (big) {
-          /* same distance-prefix strip the seismograph caption does */
-          var pl = (big.place || "").replace(/^\s*\d+\s*km\s+[A-Z]{1,3}\s+of\s+/, "").toLowerCase();
-          cond.push("seismo: M" + big.m.toFixed(1) + (pl ? " · " + pl.slice(0, 18) : ""));
-        }
-      }
-
       var rows = [["date", date], ["time", time], ["mode", mode]];
       if (nm) rows.push(["band", "λ " + nm + "nm" + (nm === 620 ? " · the native ember" : " · tuned by you")]);
       if (qth) rows.push(["your qth", qth + " · by your clock"]);
@@ -7499,7 +6996,7 @@
 
     /* Completion targets and command history. */
     var CMDS = ["help", "goto", "scan", "transmit", "hello", "theme",
-                "resume", "hire", "iss", "wx", "quakes", "moon", "sun", "events", "tune",
+                "resume", "hire", "iss", "wx", "moon", "sun", "events", "tune",
                 "qsl", "log", "source", "73", "sudo", "clear", "exit"];
     var SECS = ["top", "about", "work", "experience", "internships",
                 "leadership", "education", "skills", "contact"];
@@ -7553,7 +7050,6 @@
         print("hello             signal the desk", true);
         print("hire              open a channel", true);
         print("wx                what delhi's sky is doing", true);
-        print("quakes            the seismograph's day, ranked", true);
         print("moon              tonight's actual phase", true);
         print("sun               where today's light begins and ends", true);
         print("events            flares, storms, shower peaks, the station", true);
@@ -7637,35 +7133,6 @@
         } else {
           print("no reading yet — scroll the journey to wake the weather", true);
         }
-      } else if (cmd === "quakes") {
-        var qc = null;
-        try { qc = JSON.parse(sessionStorage.getItem("dja-quakes") || "null"); } catch (eQ) {}
-        if (qc && qc.evs && typeof qc.evs.length === "number") {
-          var qnow = Date.now(), qlist = [], qi, qe;
-          for (qi = 0; qi < qc.evs.length; qi++) {
-            qe = qc.evs[qi];
-            if (typeof qe.m !== "number" || typeof qe.t !== "number") continue;
-            /* same day window the drum draws — the cache can hold a stale tail */
-            if (qe.t > qnow || qnow - qe.t > 864e5) continue;
-            qlist.push(qe);
-          }
-          if (qlist.length) {
-            qlist.sort(function (x, y) { return y.m - x.m; });
-            for (qi = 0; qi < qlist.length && qi < 3; qi++) {
-              qe = qlist[qi];
-              /* same distance-prefix strip the seismograph caption does */
-              var qpl = (qe.place || "").replace(/^\s*\d+\s*km\s+[A-Z]{1,3}\s+of\s+/, "").toLowerCase();
-              var qmin = Math.round((qnow - qe.t) / 6e4);
-              var qwhen = qmin < 1 ? "just now" : qmin < 60 ? qmin + "m ago" : Math.round(qmin / 60) + "h ago";
-              print("M" + qe.m.toFixed(1) + "  " + (qpl || "unnamed water") + "  " + qwhen, true);
-            }
-            print(qlist.length + " above M4.5 in the last 24h — the drum below has the trace", true);
-          } else {
-            print("a quiet day, seismically", true);
-          }
-        } else {
-          print("seismograph offline — no feed this session", true);
-        }
       } else if (cmd === "moon") {
         if (typeof window.__moon === "function") {
           var mo = window.__moon();
@@ -7674,12 +7141,12 @@
           print("no reading — the moon never rose on this page", true);
         }
       } else if (cmd === "sun") {
-        if (typeof window.__clock === "function") {
-          var sv = window.__clock();
+        if (typeof window.__sun === "function") {
+          var sv = window.__sun();
           print("sunrise " + sv.rise + " · sunset " + sv.set + " · " + sv.len + " of light", true);
           print("solar noon " + sv.noon + " — geometry, not a feed", true);
         } else {
-          print("the dial is dark — clock offline", true);
+          print("no reading — the sun times are offline", true);
         }
       } else if (cmd === "events") {
         if (typeof window.__sky !== "function") {
@@ -7815,9 +7282,7 @@
   startTimelinePulse();
   startPipe();
   startFresh();
-  startSeismo();
-  startBaro();
-  startClock();      /* after startMoon: the dial borrows its phase */
+  startSun();
   startISS();
   startSky();       /* after startISS — it reads the same __iss fix */
   startGlobe();
