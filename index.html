@@ -2774,8 +2774,8 @@
       </article>
 
 
-      <!-- Wide, so the grid keeps no gaps: 01 and 04 each take a full row,
-           and the rest sit in pairs (02-03, 05-06, 07-08). The repository
+      <!-- Wide, so the grid keeps no gaps: 01, 04 and 05 each take a full
+           row, and the rest sit in pairs (02-03, 06-07, 08-09). The repository
            is private, so the card links the case study and the live app only. -->
       <article class="cell wide rise" data-tilt>
         <div class="cell-in">
@@ -2826,9 +2826,66 @@
         </div>
       </article>
 
+      <!-- Wide, like Day 46, so the pairs below stay even. A solo demo
+           build: the repository is private and nothing is deployed, so
+           the card carries no links. -->
+      <article class="cell wide rise" data-tilt>
+        <div class="cell-in">
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="20" y="26" width="56" height="40" rx="3" stroke-width="3"/><circle cx="36" cy="46" r="6" stroke-width="3"/><path d="M52 40h14M52 52h14" stroke-width="3.4"/><path d="M20 82h56M20 76v12M76 76v12" stroke-width="2.4"/><path d="M88 58h14l8 9-8 9H88z" stroke-width="3"/><path d="M48 66C60 88 74 92 88 67" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="97" cy="67" r="2.6" fill="currentColor"/></svg><div class="cell-top"><span class="num">05</span><span class="stack">Python · FastAPI · Claude API · Next.js</span></div>
+          <h3>QuoteKaro <em>— A Priced Quote from a Drawing</em></h3>
+          <p>
+            A customer sends a small machine shop a drawing on WhatsApp, and the quote
+            comes back days later. QuoteKaro (<i>drawing bhejo, quote karo</i>) sends back
+            a priced, branded quotation in minutes: a PDF, and a WhatsApp message in
+            English and Hindi.
+          </p>
+          <p>
+            The AI only <b>reads</b>. Claude turns the drawing into a part specification
+            and lists whatever it could not read, so the owner checks those fields before
+            anything goes out. The price comes from a plain-Python engine working from the
+            shop's own rate table, and it shows its working <b>line by line</b>. The
+            messages are templates, and with no AI key at all the app still quotes from a
+            three-question form.
+          </p>
+          <p class="aside">
+            A solo demo build for a pitch, on a made-up shop and three generated drawings.
+            It is not deployed, and the repository is private.
+          </p>
+          <!-- A real run, 27 Nov 2026: the repo's cost engine (estimate() in
+               quotekaro/costing.py) on its bundled sample drawing BR-2041,
+               with the bundled rate table. No model is called. Every value
+               is from that output, rounded to the rupee as the engine's own
+               explanation prints it; deburring (Rs 17) and the powder coat
+               (Rs 118) are shown as one line. Rs 677 a unit, 50 units, plus
+               18% GST is Rs 39,943. -->
+          <figure class="evi rise">
+            <figcaption><b></b> quotekaro · cost engine <em>real run · 27 Nov</em></figcaption>
+            <div class="evi-body">
+              <span class="l" style="--i:0"><span class="q">BR-2041 · mounting bracket · qty 50</span></span>
+              <span class="l" style="--i:1"><span class="q">cost engine only · no model call</span></span>
+              <span class="l sp" style="--i:2"></span>
+              <span class="l" style="--i:3">  steel 1.965 kg        Rs 141</span>
+              <span class="l" style="--i:4">  CNC milling           Rs 200</span>
+              <span class="l" style="--i:5">  drilling, tapping     Rs 113</span>
+              <span class="l" style="--i:6">  deburr, powder coat   Rs 135</span>
+              <span class="l sp" style="--i:7"></span>
+              <span class="l" style="--i:8">  cost 590 · <span class="hl">+22%</span> · −6% for 50</span>
+              <span class="l" style="--i:9">  <span class="k">Rs 677 each · 39,943 with GST</span></span>
+            </div>
+          </figure>
+
+          <div class="chips">
+            <span class="chip hot">33-test CI</span>
+            <span class="chip">Works with no AI key</span>
+            <span class="chip">English and Hindi</span>
+          </div>
+        </div>
+      </article>
+
+
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 54h96" stroke-width="3"/><path d="M50 54c15 3 26 17 45 38" stroke-width="5"/><path d="M100 58h6v30h-6" stroke-width="2.4"/><path d="M21 32l5 6 10-14" stroke-width="3.5"/><path d="M24 84l12 12M36 84l-12 12" stroke-width="3.5"/></g><circle cx="50" cy="54" r="4.5" fill="currentColor"/></svg><div class="cell-top"><span class="num">05</span><span class="stack">Python · asyncio · pytest · GitHub Actions</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 54h96" stroke-width="3"/><path d="M50 54c15 3 26 17 45 38" stroke-width="5"/><path d="M100 58h6v30h-6" stroke-width="2.4"/><path d="M21 32l5 6 10-14" stroke-width="3.5"/><path d="M24 84l12 12M36 84l-12 12" stroke-width="3.5"/></g><circle cx="50" cy="54" r="4.5" fill="currentColor"/></svg><div class="cell-top"><span class="num">06</span><span class="stack">Python · asyncio · pytest · GitHub Actions</span></div>
           <h3>PromptDrift <em>— Prompt Regression Testing</em></h3>
           <p>
             You tweak a prompt to fix one bad case, it works, you ship it — and three other
@@ -2872,7 +2929,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 20h44l20 20v60H28Z" stroke-width="3"/><path d="M72 20v20h20" stroke-width="3"/><path d="M39 52h28M39 63h20" stroke-width="3"/><path d="M39 76h26" stroke-width="7"/><circle cx="66" cy="72" r="23" stroke-width="5"/><path d="M83 89l16 16" stroke-width="8"/></g></svg><div class="cell-top"><span class="num">06</span><span class="stack">FastAPI · FAISS</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 20h44l20 20v60H28Z" stroke-width="3"/><path d="M72 20v20h20" stroke-width="3"/><path d="M39 52h28M39 63h20" stroke-width="3"/><path d="M39 76h26" stroke-width="7"/><circle cx="66" cy="72" r="23" stroke-width="5"/><path d="M83 89l16 16" stroke-width="8"/></g></svg><div class="cell-top"><span class="num">07</span><span class="stack">FastAPI · FAISS</span></div>
           <h3>Synapse <em>— Agentic RAG Assistant</em></h3>
           <p>
             BM25 and FAISS fused through Reciprocal Rank Fusion with LLM listwise reranking,
@@ -2934,7 +2991,7 @@
 
       <article class="cell rise" data-tilt id="work-more">
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 18h44v74l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6-7.3 6z" stroke-width="3"/><path d="M32 36h24M32 48h24M32 60h15" stroke-width="3.4"/><path d="M78 96V72M92 96V54M106 96V82" stroke-width="7"/><path d="M70 103h44" stroke-width="3"/></g></svg><div class="cell-top"><span class="num">07</span><span class="stack">Flask · SQLite · Docker</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 18h44v74l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6-7.3 6z" stroke-width="3"/><path d="M32 36h24M32 48h24M32 60h15" stroke-width="3.4"/><path d="M78 96V72M92 96V54M106 96V82" stroke-width="7"/><path d="M70 103h44" stroke-width="3"/></g></svg><div class="cell-top"><span class="num">08</span><span class="stack">Flask · SQLite · Docker</span></div>
           <h3>Ledgr <em>— AI Finance Manager</em></h3>
           <p>
             A full-stack finance tracker with dashboards, budgets and CSV import/export, plus
@@ -2975,7 +3032,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="80" width="62" height="24" rx="5" fill="currentColor"/><path d="M54 80V40" stroke-width="5"/><circle cx="54" cy="38" r="4" fill="currentColor"/><path d="M44.8 30.8a13 13 0 0 1 18.4 0" stroke-width="3.5"/><path d="M39.2 25.2a21 21 0 0 1 29.6 0" stroke-width="3.5"/><path d="M33.5 19.5a29 29 0 0 1 41 0" stroke-width="3.5"/><path d="M36 113q4-7 8 0t8 0t8 0t8 0" stroke-width="3"/></svg><div class="cell-top"><span class="num">08</span><span class="stack">SDR · RF and wireless systems</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="80" width="62" height="24" rx="5" fill="currentColor"/><path d="M54 80V40" stroke-width="5"/><circle cx="54" cy="38" r="4" fill="currentColor"/><path d="M44.8 30.8a13 13 0 0 1 18.4 0" stroke-width="3.5"/><path d="M39.2 25.2a21 21 0 0 1 29.6 0" stroke-width="3.5"/><path d="M33.5 19.5a29 29 0 0 1 41 0" stroke-width="3.5"/><path d="M36 113q4-7 8 0t8 0t8 0t8 0" stroke-width="3"/></svg><div class="cell-top"><span class="num">09</span><span class="stack">SDR · RF and wireless systems</span></div>
           <h3>Wireless Temperature Detection <em>— HackRF One</em></h3>
           <p>
             An RF prototype that pulls remotely transmitted temperature signals out of the air
