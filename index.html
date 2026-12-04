@@ -2135,49 +2135,6 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
   }
 
-  /* The wavelength tuner. The ribbon is the visible spectrum itself —
-     the one place literal colours are the honest choice, because these
-     ARE the wavelengths; painting them with theme tokens would be a
-     colour chart drawn in the wrong colours. The chrome around it stays
-     on tokens, so the instrument retunes along with the site it tunes. */
-  .tuner { display: inline-flex; align-items: center; gap: 10px; }
-  .tuner input {
-    -webkit-appearance: none; appearance: none;
-    width: 132px; height: 10px; margin: 0; padding: 0;
-    border: 0; border-radius: 2px;
-    cursor: ew-resize;
-    opacity: .75; transition: opacity .25s ease;
-    /* stops at the Bruton landmark wavelengths, percent = (nm-380)/320 */
-    background: linear-gradient(90deg,
-      #610061 0,          /* 380 */
-      #6A00FF 12.5%,      /* 420 */
-      #0000FF 18.8%,      /* 440 */
-      #00FFFF 34.4%,      /* 490 */
-      #00FF00 40.6%,      /* 510 */
-      #FFFF00 62.5%,      /* 580 */
-      #FF7700 75%,        /* 620 — home */
-      #FF0000 82.8%,      /* 645 */
-      #FF0000 100%);      /* 700 */
-  }
-  .tuner input:hover, .tuner input:focus-visible { opacity: 1; }
-  .tuner input::-webkit-slider-runnable-track { height: 10px; background: transparent; }
-  .tuner input::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none;
-    width: 5px; height: 16px; margin-top: -3px;
-    border-radius: 2px; box-sizing: border-box;
-    background: var(--ink);
-    /* a sliver of ground around the detent so it reads on every band colour */
-    border: 1px solid rgb(var(--ground-rgb));
-  }
-  .tuner input::-moz-range-track { height: 10px; background: transparent; }
-  .tuner input::-moz-range-thumb {
-    width: 5px; height: 16px;
-    border-radius: 2px; box-sizing: border-box;
-    background: var(--ink);
-    border: 1px solid rgb(var(--ground-rgb));
-  }
-  .tuner output { white-space: nowrap; }
-
   /* Phones. The desktop rhythm is built on vh-based clamps, which resolve
      generously on a tall narrow screen — and every two-column grid here
      collapses to one, stacking its own gap on top. Left alone that reads
@@ -2335,7 +2292,7 @@
   }
 
   @media print {
-    nav, .theme, .progress, .smeter, .tuner, .qsl, .skyline, #voyager, #term, .grain, #shader, #motes,
+    nav, .theme, .progress, .smeter, .qsl, .skyline, #voyager, #term, .grain, #shader, #motes,
     .cue, .wf-write, .scene, .vig, .grad, .marquee, #wf-layer, #glow, #hero-rain, #hero-sky,
     .pipe, .constellation, .sky-day, .sky-night,
     #wf-close-layer, .scene-card, .scene-open { display: none !important; }
@@ -3549,15 +3506,6 @@
        on this device at click time — startQsl() has the pen. -->
   <button class="qsl" id="qsl" type="button"
           title="download a contact card for this visit — drawn here, nothing sent">qsl?</button>
-<!-- The amber this site wears is light at ~620nm. This retunes the
-       whole page to any visible wavelength — drag the detent; a
-       double-click comes home to 620. -->
-  <span class="tuner">
-    <input id="tune" type="range" min="380" max="700" step="1" value="620"
-           aria-label="Site accent wavelength in nanometres, 380 to 700. Double-click to reset to 620."
-           title="retune the site · double-click resets">
-    <output id="tune-nm" for="tune">λ 620nm</output>
-  </span>
   <!-- Filled by the GitHub events API: proof the repos breathe. -->
   <span id="fresh" hidden></span>
 </footer>
@@ -4356,8 +4304,8 @@
   /* ==================================================================
      WAVELENGTH TUNER
      The amber running through this site is not a mood — it is light at
-     roughly 620nm. The instrument in the footer makes that literal:
-     pick any visible wavelength and every colour the scroll palette
+     roughly 620nm. The terminal's `tune` makes that literal: name
+     any visible wavelength and every colour the scroll palette
      writes is rotated, in HSL, by the hue distance between your
      wavelength and the native 620.
 
@@ -4383,15 +4331,14 @@
     return 0;
   }
 
-  /* Initialised here, before the boot calls at the bottom, so the very
-     first __paintPalette(0) already carries a saved tune — no flash. */
+  /* A tune lasts for the visit and no longer. It used to be saved, back
+     when a slider in the footer showed where it sat and a double-click
+     brought it home; with the slider gone, a saved colour would meet the
+     next visit with nothing on the page to explain or undo it. The old
+     key is cleared for anyone who left that slider somewhere. */
   var tuneNm = NATIVE_NM;
-  try {
-    var savedNm = parseInt(localStorage.getItem("dja-nm"), 10);
-    if (savedNm >= 380 && savedNm <= 700) tuneNm = savedNm;
-  } catch (e) { /* storage blocked; native amber */ }
-  var tuneDelta = nmHue(tuneNm) - nmHue(NATIVE_NM);
-  var tunerSync = null;   /* wired by startTuner once the instrument exists */
+  var tuneDelta = 0;
+  try { localStorage.removeItem("dja-nm"); } catch (e) { /* storage blocked */ }
 
   /* Rotate one [r,g,b] by tuneDelta degrees in HSL. At the native
      wavelength the delta is zero and the input passes through untouched
@@ -4434,44 +4381,22 @@
       if (window.__refreshMotes) window.__refreshMotes();
       if (window.__shaderTint) window.__shaderTint();
     }
-    if (tunerSync) tunerSync();
   }
 
-  /* The shared contract: the footer slider, the terminal, and anyone
+  /* The shared contract: the terminal, the contact card, and anyone
      poking a console all go through this one door. */
   window.__tune = function (nm) {
     if (arguments.length === 0) return tuneNm;
     if (nm === null) {
       applyTune(NATIVE_NM);
-      try { localStorage.removeItem("dja-nm"); } catch (e) {}
       return NATIVE_NM;
     }
     if (typeof nm !== "number" || !isFinite(nm)) return null;
     nm = Math.round(nm);
     if (nm < 380 || nm > 700) return null;
     applyTune(nm);
-    try { localStorage.setItem("dja-nm", String(nm)); } catch (e) {}
     return nm;
   };
-
-  function startTuner() {
-    var band = document.getElementById("tune");
-    var out = document.getElementById("tune-nm");
-    if (!band) return;
-
-    tunerSync = function () {
-      band.value = tuneNm;
-      band.setAttribute("aria-valuetext", tuneNm + " nanometres");
-      if (out) out.textContent = "λ " + tuneNm + "nm";
-    };
-    tunerSync();   /* a saved tune arrives with the detent already set */
-
-    band.addEventListener("input", function () {
-      window.__tune(Number(band.value));
-    });
-    /* the way home */
-    band.addEventListener("dblclick", function () { window.__tune(null); });
-  }
 
   /* ==================================================================
      SHADER FIELD
@@ -7360,7 +7285,6 @@
 
   startTheme();
   startPalette();    /* unconditional: reduced motion still deserves its wavelength */
-  startTuner();      /* after startPalette — a saved tune was already in that first paint */
   startWaterfall();
   startNameFill();   /* after startWaterfall: it reads that canvas */
   startCloser();
