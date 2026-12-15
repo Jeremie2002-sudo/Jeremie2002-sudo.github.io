@@ -56,3 +56,28 @@ Published with GitHub Pages from the default branch. Pushing to `main` deploys.
 Do step 3 only after DNS has propagated. Adding the `CNAME` file first makes GitHub redirect
 the `github.io` address to a domain that does not resolve yet, which takes the site offline
 until DNS catches up.
+
+## The model section (`#model`)
+
+Between About and Work sits one live three.js scene, built entirely in code in
+[`model.js`](model.js): a transformer block machined from metal and glass (embeddings
+carrying the hero's sentence as tokens, LayerNorm, attention with eight heads and an etched
+causal pattern, LayerNorm, feed-forward, output, residual-stream rods). Scrolling takes it
+apart, then dives into the feed-forward layer, which opens into a 6 → 24 → 6 neural network
+that runs a real forward pass on its own seeded weights. No model files, images, video or
+audio files: textures are drawn into canvases at boot, sound is synthesized.
+
+- **Scroll is the camera.** The section is a 560vh track with a sticky stage; `CUES` in
+  `model.js` maps scroll progress to shots (framed by size, so phones and monitors match,
+  plus `ex` explode, `net` network out, `nex` network apart), and `BEATS` maps it to the five
+  blocks of copy.
+- **Interactions:** cursor (or phone tilt) turns the studio light; *Hold to run it* sends
+  "I build AI systems, then prove they" up the block and through the network every ~1.8 s
+  and lights the next token, "work"; *Blueprint* swaps every surface for its edges.
+- **Cost:** nothing on first paint. three.js (vendored, unmodified r187, in `vendor/three/`,
+  ~435 KB gzipped as unminified files) and `model.js` load only after the page's `load`
+  event (or 4 s, whichever is first), once the reader is within half a screen.
+- **Fallbacks:** no WebGL2 → the beats render as ordinary prose; `prefers-reduced-motion`
+  → one still frame of the block with no scroll-driven motion. Quality steps down (pixel
+  ratio, then bloom) if the frame rate drops under 40 fps.
+- `window.__model` exposes `setBlueprint`, `setRunning`, the scene and labels for console poking.

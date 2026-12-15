@@ -59,6 +59,9 @@
     } catch (e) { /* storage blocked; fall back to the OS preference */ }
   })();
 </script>
+<!-- Lets the vendored three.js addons import "three" by name. Only the model
+     section's lazy module ever resolves it. -->
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
 
 <style>
   /* Same-origin navigations cross-fade as one continuous surface (the
@@ -2318,6 +2321,125 @@
     .closer { padding: 10pt 0; margin: 0; }
     .closer-inner::before, .closer::after { display: none !important; }
   }
+  /* === MODEL======================================================== */
+  /* Static by default: the beats are plain prose. .mdl-live (set before
+     the section is reached, by modelBoot) turns it into a 560vh scroll track
+     with a pinned stage; /model.js then drives the beats from scroll
+     position, not observers, so a heavy GPU frame can never skip one. */
+  .mdl { position: relative; z-index: 1; padding: 0; }
+  .mdl-stage { position: relative; }
+  #mdl-gl, .mdl-leads, .mdl-labels, .mdl-ctl { display: none; }
+  .mdl-copy {
+    max-width: 1140px; margin: 0 auto; padding: clamp(52px, 7.5vh, 96px) var(--edge);
+    display: grid; gap: 42px;
+  }
+  .mdl h2 { margin: 28px 0 22px; max-width: 14ch; }
+  .mdl h3 {
+    font-family: var(--display); font-weight: 650; letter-spacing: -.03em;
+    font-size: clamp(24px, 3vw, 36px); line-height: 1.08; margin: 12px 0 14px;
+    text-wrap: balance;
+  }
+  .mdl-p { max-width: 38ch; font-family: var(--serif); color: var(--soft); font-size: clamp(17px, 1.6vw, 19.5px); line-height: 1.6; }
+  .mdl-k, .mdl-lbl {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .26em;
+    text-transform: uppercase; color: var(--ember);
+  }
+
+  .mdl-live { height: 560vh; }
+  .mdl-live .mdl-stage, .mdl-still .mdl-stage {
+    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip;
+  }
+  .mdl-still { height: 100vh; height: 100svh; }
+  .mdl-live #mdl-gl, .mdl-still #mdl-gl {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  .mdl-on #mdl-gl { opacity: 1; }
+  .mdl-live .mdl-copy, .mdl-still .mdl-copy {
+    position: absolute; inset: 0; padding: 0; display: block; max-width: none;
+    pointer-events: none;
+  }
+  .mdl-live .mdl-beat {
+    position: absolute; left: var(--edge); top: 50%; width: min(460px, 40vw);
+    transform: translateY(calc(-50% + (1 - var(--v, 0)) * 26px));
+    opacity: var(--v, 0); filter: blur(calc((1 - var(--v, 0)) * 6px));
+    visibility: hidden;
+  }
+  .mdl-live .mdl-beat.on { visibility: visible; pointer-events: auto; }
+  /* Reduced motion: one still frame of the assembled block, the first and
+     last beats stacked beside it. Nothing comes apart, so no hint to. */
+  .mdl-still .mdl-hint { display: none; }
+  .mdl-still .mdl-copy {
+    display: flex; flex-direction: column; justify-content: center; gap: 30px;
+    padding: 90px var(--edge) 130px;
+  }
+  .mdl-still .mdl-beat { display: none; width: min(460px, 40vw); }
+  .mdl-still .mdl-beat[data-beat="0"], .mdl-still .mdl-beat[data-beat="4"] { display: block; }
+
+  .mdl-live .mdl-leads, .mdl-live .mdl-labels,
+  .mdl-still .mdl-leads, .mdl-still .mdl-labels {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  .mdl-leads polyline { stroke: rgb(var(--accent-rgb) / .55); stroke-width: 1; fill: none; }
+  .mdl-leads circle { fill: var(--ember); }
+  .mdl-lbl {
+    position: absolute; top: 0; left: 0; white-space: nowrap;
+    font-size: 10.5px; letter-spacing: .2em; color: var(--ink);
+    text-shadow: 0 0 6px rgb(var(--ground-rgb)), 0 0 14px rgb(var(--ground-rgb));
+    will-change: transform, opacity;
+  }
+  .mdl-lbl b { color: var(--ember); font-weight: 500; margin-right: .9em; }
+  .mdl-lbl .s { display: none; }
+  .mdl-lbl i { display: block; font-style: normal; color: var(--dim); letter-spacing: .08em; text-transform: none; margin-top: 3px; }
+
+  .mdl-live .mdl-ctl:not([hidden]), .mdl-still .mdl-ctl:not([hidden]) {
+    display: flex; gap: 10px; position: absolute; left: var(--edge); bottom: clamp(22px, 6vh, 56px);
+    opacity: var(--cv, 1); transition: opacity .4s ease;
+  }
+  .mdl-hold, .mdl-bp {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px 8px 9px; border-radius: 999px;
+    border: 1px solid rgb(var(--accent-rgb) / .5); color: var(--ember);
+    background: rgb(var(--accent-rgb) / .09); backdrop-filter: blur(8px);
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
+    -webkit-touch-callout: none;
+    transition: border-color .35s ease, background .35s ease, transform .35s cubic-bezier(.16,.86,.24,1);
+  }
+  .mdl-bp { padding: 11px 18px; border-color: var(--line); color: var(--ink); background: rgb(var(--ground-rgb) / .35); }
+  .mdl-hold:hover, .mdl-bp:hover { border-color: rgb(var(--accent-rgb) / .8); transform: translateY(-2px); }
+  .mdl-hold[aria-pressed="true"], .mdl-bp[aria-pressed="true"] { background: rgb(var(--accent-rgb) / .2); color: var(--ember); border-color: rgb(var(--accent-rgb) / .8); }
+  .mdl-hold svg { width: 30px; height: 30px; }
+  .mdl-hold .track { fill: none; stroke: rgb(var(--accent-rgb) / .22); stroke-width: 2; }
+  .mdl-hold .fill {
+    fill: none; stroke: var(--ember); stroke-width: 2; stroke-linecap: round;
+    stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--hold, 0));
+    transform: rotate(-90deg); transform-origin: 18px 18px;
+  }
+  .mdl-hold .pwr { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+  @media (max-width: 760px) {
+    .mdl-live .mdl-beat {
+      top: calc(env(safe-area-inset-top) + 72px); bottom: auto; width: auto; right: var(--edge);
+      transform: translateY(calc((1 - var(--v, 0)) * 18px));
+    }
+    .mdl-still .mdl-copy { justify-content: flex-start; padding-top: calc(env(safe-area-inset-top) + 72px); }
+    .mdl-still .mdl-beat { width: auto; }
+    .mdl-still .mdl-beat[data-beat="4"] { display: none; }
+    .mdl h2 { font-size: clamp(28px, 8.4vw, 38px); margin: 12px 0 12px; }
+    .mdl h3 { font-size: 24px; margin: 8px 0 10px; }
+    .mdl-p { font-size: 16px; }
+    .mdl-lbl { font-size: 9px; letter-spacing: .14em; }
+    .mdl-lbl i, .mdl-lbl .l { display: none; }
+    .mdl-lbl .s { display: inline; }
+  }
+  @media print {
+    .mdl-live, .mdl-still { height: auto; }
+    .mdl-live .mdl-stage, .mdl-still .mdl-stage { position: static; height: auto; }
+    .mdl-live .mdl-copy, .mdl-still .mdl-copy { position: static; }
+    .mdl-beat { position: static !important; display: block !important; visibility: visible !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+    #mdl-gl, .mdl-ctl, .mdl-leads, .mdl-labels { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -2546,6 +2668,104 @@
       </div>
     </div>
   </section>
+
+  <!-- Inside the model. One live three.js canvas pinned behind five beats
+       of copy; scroll is the camera. A transformer block comes apart into
+       its layers, the feed-forward layer opens into the neural network it
+       really is, and the whole thing runs the hero's own sentence. Nothing
+       here is footage or a model file: every part is geometry built in
+       /model.js. The module and three.js load only as this section nears,
+       so the first screen pays nothing for it. Without WebGL, or with
+       reduced motion, the beats simply stack as text (see modelBoot). -->
+  <section class="mdl" id="model" aria-labelledby="mdl-h">
+    <div class="mdl-stage">
+      <canvas id="mdl-gl" aria-hidden="true"></canvas>
+      <svg class="mdl-leads" id="mdl-leads" aria-hidden="true"></svg>
+      <div class="mdl-labels" id="mdl-labels" aria-hidden="true"></div>
+
+      <div class="mdl-copy">
+        <div class="mdl-beat" data-beat="0">
+          <p class="eyebrow">Inside the model</p>
+          <h2 id="mdl-h">One transformer block, taken apart.</h2>
+          <p class="mdl-p">Most of the AI I build runs on stacks of these. Every part here is drawn
+            in code, live on your screen.<span class="mdl-hint"> Scroll to open one up.</span></p>
+        </div>
+        <div class="mdl-beat" data-beat="1">
+          <p class="mdl-k">01 &middot; Taken apart</p>
+          <h3>Six layers, one pass.</h3>
+          <p class="mdl-p">Words come in at the bottom, attend to each other, pass through a
+            feed-forward network and leave as a guess at the next word. The residual stream
+            carries everything alongside.</p>
+        </div>
+        <div class="mdl-beat" data-beat="2">
+          <p class="mdl-k">02 &middot; The feed-forward layer</p>
+          <h3>A neural network inside.</h3>
+          <p class="mdl-p">Every token passes through the same weights: widened four times,
+            through an activation, and narrowed back.</p>
+        </div>
+        <div class="mdl-beat" data-beat="3">
+          <p class="mdl-k">03 &middot; Find the layer</p>
+          <h3>Measured, not guessed.</h3>
+          <p class="mdl-p">I treat AI systems the same way. Find which layer the problem
+            lives in, put a number on it, and only then change something.</p>
+        </div>
+        <div class="mdl-beat" data-beat="4">
+          <p class="mdl-k">04 &middot; Built live</p>
+          <h3>No video. No model file.</h3>
+          <p class="mdl-p">Every part is code, rendered on your device right now. Hold the
+            button to run the sentence from the top of this page through it, or switch to the
+            blueprint to check.</p>
+        </div>
+      </div>
+
+      <div class="mdl-ctl" id="mdl-ctl" hidden>
+        <button class="mdl-hold" id="mdl-hold" type="button" aria-pressed="false">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="track" cx="18" cy="18" r="15"/>
+            <circle class="fill" id="mdl-ring" cx="18" cy="18" r="15" pathLength="1"/>
+            <path class="pwr" d="M15.2 12.4v11.2l8.6-5.6z"/>
+          </svg>
+          <span id="mdl-hold-lbl">Hold to run it</span>
+        </button>
+        <button class="mdl-bp" id="mdl-bp" type="button" aria-pressed="false">Blueprint</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    /* Decide the mode now, while the section is still below the fold, so
+       its height never changes under the reader later. Live = pinned and
+       scrubbed; static = the beats stacked as ordinary prose. */
+    (function modelBoot() {
+      var sec = document.getElementById("model");
+      var gl = null;
+      try { var c = document.createElement("canvas"); gl = c.getContext("webgl2"); } catch (e) {}
+      var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!gl) return;                        /* no WebGL2: prose only */
+      if (gl.getExtension("WEBGL_lose_context")) gl.getExtension("WEBGL_lose_context").loseContext();
+      sec.classList.add(still ? "mdl-still" : "mdl-live");
+      function go() {
+        import("./model.js?v=6").then(function (m) { return m.start(sec, { still: still }); })
+          .then(function (api) { window.__model = api; })
+          .catch(function (e) { sec.classList.remove("mdl-live", "mdl-still"); console.warn("model:", e); });
+      }
+      /* Wait for the page's own load, then fetch once the reader is
+         within half a screen of the section: the hero never shares
+         bandwidth or main-thread time with three.js. */
+      var watching = false;
+      function watch() {
+        if (watching) return; watching = true;
+        if (!("IntersectionObserver" in window)) return go();
+        var io = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); }
+        }, { rootMargin: "50% 0px 50% 0px" });
+        io.observe(sec);
+      }
+      /* A slow third-party request can hold "load" back; never wait
+         longer than a few seconds for it. */
+      if (document.readyState === "complete") watch();
+      else { addEventListener("load", watch, { once: true }); setTimeout(watch, 4000); }
+    })();
+  </script>
 
   <section class="wrap" id="work">
     <!-- Journey vignette: building. At the board, sketching the graph —
