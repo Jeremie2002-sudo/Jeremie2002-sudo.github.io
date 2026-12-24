@@ -80,4 +80,8 @@ audio files: textures are drawn into canvases at boot, sound is synthesized.
 - **Fallbacks:** no WebGL2 → the beats render as ordinary prose; `prefers-reduced-motion`
   → one still frame of the block with no scroll-driven motion. Quality steps down (pixel
   ratio, then bloom) if the frame rate drops under 40 fps.
+- **Phones and tablets** (`pointer: coarse`) run a lighter build: half-size textures, a 1024
+  shadow map, 2x MSAA, about 1.3 million pixels. At desktop settings the scene took about
+  1 GB on a 3x phone and iOS Safari killed the tab. If a tab still dies while the scene
+  runs, the next loads show the prose for a week (`localStorage` key `dja-mdl`).
 - `window.__model` exposes `setBlueprint`, `setRunning`, the scene and labels for console poking.

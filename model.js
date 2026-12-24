@@ -98,15 +98,25 @@ function slab(w, d, h, r, b, y0) {
 /* Textures, drawn at boot.                                            */
 /* ------------------------------------------------------------------ */
 
-function canvas(w, h) {
+/* Phones get the same scene on a fraction of the memory: at desktop
+   settings it held about a gigabyte of textures and buffers on a 3x
+   screen, and iOS Safari kills a tab long before that. start() sets this
+   before anything is drawn. Drawing code keeps its full-size coordinates;
+   the canvas underneath is simply smaller. */
+let LITE = false;
+function canvas(w, h, k = LITE ? .5 : 1) {
   const c = document.createElement("canvas");
-  c.width = w; c.height = h || w;
-  return [c, c.getContext("2d")];
+  c.width = Math.round(w * k); c.height = Math.round((h || w) * k);
+  const g = c.getContext("2d");
+  if (k !== 1) g.scale(k, k);
+  return [c, g];
 }
 function tex(c, srgb) {
   const t = new THREE.CanvasTexture(c);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 16;
+  t.anisotropy = LITE ? 4 : 16;
+  /* Once a texture is on the GPU its canvas is a second copy; let it go. */
+  if (LITE) t.onUpdate = () => { c.width = c.height = 0; };
   return t;
 }
 const MONO = '"SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
@@ -114,7 +124,7 @@ const MONO = '"SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
 /* Machined metal is never flat: a height field of long brush strokes and a
    few pits, turned into a tiling normal map. */
 function brushedNormal() {
-  const S = 512, [hc, h] = canvas(S), rnd = rng(91);
+  const S = 512, [hc, h] = canvas(S, S, 1), rnd = rng(91);   /* read back pixel by pixel: always 1:1 */
   h.fillStyle = "#808080"; h.fillRect(0, 0, S, S);
   for (let i = 0; i < 5200; i++) {
     const v = 96 + rnd() * 64; h.fillStyle = `rgba(${v},${v},${v},.55)`;
@@ -122,7 +132,7 @@ function brushedNormal() {
     h.fillRect(x, y, w, 1); if (x + w > S) h.fillRect(x - S, y, w, 1);
   }
   for (let i = 0; i < 260; i++) { h.fillStyle = "rgba(60,60,60,.5)"; h.beginPath(); h.arc(rnd() * S, rnd() * S, .6 + rnd() * 1.1, 0, 7); h.fill(); }
-  const src = h.getImageData(0, 0, S, S).data, [nc, n] = canvas(S), img = n.createImageData(S, S), o = img.data;
+  const src = h.getImageData(0, 0, S, S).data, [nc, n] = canvas(S, S, 1), img = n.createImageData(S, S), o = img.data;
   const at = (x, y) => src[(((y + S) % S) * S + ((x + S) % S)) * 4] / 255;
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const dx = (at(x - 1, y) - at(x + 1, y)) * 2.2, dy = (at(x, y - 1) - at(x, y + 1)) * 2.2, l = Math.hypot(dx, dy, 1), i = (y * S + x) * 4;
@@ -391,6 +401,7 @@ const BEATS = [[-1, .14], [.18, .37], [.42, .58], [.62, .8], [.85, 2]];
 
 export async function start(section, opts) {
   const still = !!(opts && opts.still);
+  LITE = !!(opts && opts.lite);
   const stage = section.querySelector(".mdl-stage");
   const cvs = section.querySelector("#mdl-gl");
   const leads = section.querySelector("#mdl-leads");
@@ -417,7 +428,7 @@ export async function start(section, opts) {
   /* Metal lives on reflections; the matte parts (printed tiles, etched
      marks) need a little direct light too, from the softbox's side. */
   const key = new THREE.DirectionalLight(0xfff4e8, 1.4); key.position.set(-44, 96, 44); key.target.position.set(0, 34, 0); scene.add(key, key.target);
-  key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -.0004; key.shadow.normalBias = .06; key.shadow.radius = 5;
+  key.castShadow = true; key.shadow.mapSize.setScalar(LITE ? 1024 : 4096); key.shadow.bias = LITE ? -.0012 : -.0004; key.shadow.normalBias = LITE ? .16 : .06; key.shadow.radius = LITE ? 2 : 5;
   Object.assign(key.shadow.camera, { left: -80, right: 80, top: 72, bottom: -72, near: 10, far: 260 }); key.shadow.camera.updateProjectionMatrix();
   scene.add(new THREE.HemisphereLight(0xc8d4ff, 0x1a1410, .5));
 
@@ -849,8 +860,11 @@ export async function start(section, opts) {
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeColors);
 
   /* ================= post: MSAA, HDR, bloom, ACES, grain ============ */
-  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Math.min(8, renderer.capabilities.maxSamples || 4) });
+  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: LITE ? 2 : Math.min(8, renderer.capabilities.maxSamples || 4) });
   const composer = new EffectComposer(renderer, rt);
+  /* The scene is only ever drawn into the second target (two swaps a
+     frame); the first just carries full-screen passes. */
+  if (LITE) { composer.renderTarget1.samples = 0; composer.renderTarget1.depthBuffer = false; }
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .34, .22, 1.05);
   /* The stock bloom blends with alpha too, which would turn the whole
@@ -885,7 +899,9 @@ export async function start(section, opts) {
   /* Full device resolution first (up to 3x). It only steps down when the
      frame rate stays low, and never below the screen's own pixel grid
      unless the device is a 1x screen that still cannot keep up. */
-  const NATIVE = Math.min(window.devicePixelRatio || 1, 3);
+  const NATIVE = Math.min(window.devicePixelRatio || 1, LITE
+    ? Math.max(1, Math.min(2, Math.sqrt(1.3e6 / Math.max(1, stage.clientWidth * stage.clientHeight))))   /* about 1.3 million pixels */
+    : 3);
   const DPRS = [...new Set([NATIVE, Math.min(NATIVE, 2), Math.min(NATIVE, 1.5), 1])];
   let q = 0, W = 1, H = 1;
   function resize() {

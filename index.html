@@ -2742,11 +2742,29 @@
       var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!gl) return;                        /* no WebGL2: prose only */
       if (gl.getExtension("WEBGL_lose_context")) gl.getExtension("WEBGL_lose_context").loseContext();
+      /* Phones and tablets run a lighter build of the scene, behind a trip
+         wire. A mark is set while it runs and lifted when the page is left
+         or hidden; a tab the system killed never gets to lift it. Finding
+         one on load means the scene took this device down, so for a week
+         it reads the prose instead of crashing again. */
+      var lite = matchMedia("(pointer: coarse)").matches, KEY = "dja-mdl";
+      function mark(on) { try { if (on) localStorage.setItem(KEY, Date.now()); else localStorage.removeItem(KEY); } catch (e) {} }
+      if (lite) {
+        var hit = 0;
+        try { hit = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+        if (hit && Date.now() - hit < 6048e5) return;
+      }
       sec.classList.add(still ? "mdl-still" : "mdl-live");
       function go() {
-        import("./model.js?v=6").then(function (m) { return m.start(sec, { still: still }); })
+        if (lite) {
+          mark(true);
+          addEventListener("pagehide", function () { mark(false); });
+          addEventListener("pageshow", function (e) { if (e.persisted) mark(true); });
+          document.addEventListener("visibilitychange", function () { mark(!document.hidden); });
+        }
+        import("./model.js?v=7").then(function (m) { return m.start(sec, { still: still, lite: lite }); })
           .then(function (api) { window.__model = api; })
-          .catch(function (e) { sec.classList.remove("mdl-live", "mdl-still"); console.warn("model:", e); });
+          .catch(function (e) { mark(false); sec.classList.remove("mdl-live", "mdl-still"); console.warn("model:", e); });
       }
       /* Wait for the page's own load, then fetch once the reader is
          within half a screen of the section: the hero never shares
