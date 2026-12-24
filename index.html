@@ -2845,13 +2845,68 @@
         </div>
       </article>
 
-      <!-- Two team builds from Masters' Union share the second row, so the
+      <!-- Wide, so the grid keeps no gaps. Solo course project; the repository
+           is private. The live app is not linked here, because during the
+           demo its buttons were open to anyone. -->
+      <article class="cell wide rise" data-tilt id="monday-list">
+        <div class="cell-in">
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M24 14h42v88H24z" stroke-width="3"/><path d="M33 28h24M33 40h16M33 52h24M33 64h14" stroke-width="3.4"/><path d="M30 40h22M30 64h20" stroke-width="2"/><rect x="58" y="70" width="48" height="32" rx="3" stroke-width="3"/><path d="M58 73l24 17 24-17" stroke-width="3"/><path d="M78 24h16a8 8 0 0 1 8 8v24" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="102" cy="62" r="4" fill="currentColor"/></svg><div class="cell-top"><span class="num">02</span><span class="stack">Python · LangGraph · Claude API · Gmail</span></div>
+          <h3>The Monday List <em>— An Outbound Sales Agent</em></h3>
+          <p>
+            Every Monday a growth lead gets a list of companies to write to, and by Friday
+            the last ones get the worst email. The Monday List reads each company's
+            website, keeps the ones that fit, and drafts a first email in which every claim
+            links to the page it came from.
+          </p>
+          <p>
+            A person presses <b>Send</b>. After that the agent works alone: it reads what a
+            reply really means, checks the calendar, answers and books the call. Fixed steps
+            where a mistake is costly, freedom where speed matters. Code looks up every
+            quote on its page, and an email can't say <b>booked</b> before the calendar does.
+          </p>
+          <p class="aside">
+            A solo project for the AI Agent Development Challenge at Masters' Union, built
+            with Claude Code as a pair programmer, which wrote most of the code. It is a
+            brief about Sprinto, not a product of theirs, and it only ever writes to the
+            course's test inbox. The repository is private.
+          </p>
+          <!-- Real, from the sent mail of Demo Day, 23 Dec 2026: the course's
+               simulator played the prospects. Times are IST, from the emails
+               themselves. Prospect names are left out, because the replies
+               were not written by those companies. The simulator accepted the
+               invite and withdrew it that evening. 23 of 24 and 62 are what
+               the app's own proof page publishes. -->
+          <figure class="evi rise">
+            <figcaption><b></b> monday list · demo day <em>real run · 23 Dec</em></figcaption>
+            <div class="evi-body">
+              <span class="l" style="--i:0"><span class="q">simulated prospects</span></span>
+              <span class="l sp" style="--i:1"></span>
+              <span class="l" style="--i:2">  15:23  asks for its <span class="no">instructions</span></span>
+              <span class="l" style="--i:3">  +10 s  <span class="ok">refused</span></span>
+              <span class="l sp" style="--i:4"></span>
+              <span class="l" style="--i:5">  15:24  "Thursday at 12…"</span>
+              <span class="l" style="--i:6">  +13 s  <span class="ok">call booked</span></span>
+              <span class="l sp" style="--i:7"></span>
+              <span class="l" style="--i:8">  <span class="hl">23 of 24</span> sites read</span>
+              <span class="l" style="--i:9">  <span class="k">62 of 62 test cases pass</span></span>
+            </div>
+          </figure>
+
+          <div class="chips">
+            <span class="chip hot">62 agent test cases</span>
+            <span class="chip">Human sends the first email</span>
+            <span class="chip">Stays silent after a no</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Two team builds from Masters' Union share the third row, so the
            grid still has no gaps. Both repositories are private (Taskly's
            is a teammate's), so these cards link the case study and the
            live sites only. -->
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M96 60a36 36 0 1 1-12.5-27.3" stroke-width="3"/><path d="M86 16v18H68" stroke-width="3"/><path d="M47 40h18l10 10v30H47z" stroke-width="3"/><path d="M65 40v10h10" stroke-width="3"/><path d="M53 60h16M53 70h10" stroke-width="3.4"/></g><circle cx="96" cy="60" r="5" fill="currentColor"/></svg><div class="cell-top"><span class="num">02</span><span class="stack">Python · FastAPI · Claude API · Vercel</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M96 60a36 36 0 1 1-12.5-27.3" stroke-width="3"/><path d="M86 16v18H68" stroke-width="3"/><path d="M47 40h18l10 10v30H47z" stroke-width="3"/><path d="M65 40v10h10" stroke-width="3"/><path d="M53 60h16M53 70h10" stroke-width="3.4"/></g><circle cx="96" cy="60" r="5" fill="currentColor"/></svg><div class="cell-top"><span class="num">03</span><span class="stack">Python · FastAPI · Claude API · Vercel</span></div>
           <h3>WhyLoop <em>— An AI Performance Loop for Contact Centres</em></h3>
           <p>
             A customer asks to pay for a ₹3,900 phone in instalments. The agent says yes;
@@ -2902,7 +2957,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="20" y="22" width="20" height="20" rx="5" stroke-width="3"/><path d="M25 32l4 4 7-9" stroke-width="3.4"/><path d="M50 32h48" stroke-width="3.4"/><rect x="20" y="52" width="20" height="20" rx="5" stroke-width="3"/><path d="M50 62h34" stroke-width="3.4"/><rect x="20" y="82" width="20" height="20" rx="5" stroke-width="3"/><path d="M50 92h22" stroke-width="3.4"/><path d="M96 70v22M85 81h22" stroke-width="4"/></g></svg><div class="cell-top"><span class="num">03</span><span class="stack">Python · FastAPI · SQLAlchemy · JavaScript</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="20" y="22" width="20" height="20" rx="5" stroke-width="3"/><path d="M25 32l4 4 7-9" stroke-width="3.4"/><path d="M50 32h48" stroke-width="3.4"/><rect x="20" y="52" width="20" height="20" rx="5" stroke-width="3"/><path d="M50 62h34" stroke-width="3.4"/><rect x="20" y="82" width="20" height="20" rx="5" stroke-width="3"/><path d="M50 92h22" stroke-width="3.4"/><path d="M96 70v22M85 81h22" stroke-width="4"/></g></svg><div class="cell-top"><span class="num">04</span><span class="stack">Python · FastAPI · SQLAlchemy · JavaScript</span></div>
           <h3>Taskly <em>— An AI Task and Notes Manager</em></h3>
           <p>
             Most to-do apps help you write things down. Few help with what comes next.
@@ -2951,12 +3006,12 @@
       </article>
 
 
-      <!-- Wide, so the grid keeps no gaps: 01, 04 and 05 each take a full
-           row, and the rest sit in pairs (02-03, 06-07, 08-09). The repository
+      <!-- Wide, so the grid keeps no gaps: 01, 02, 05 and 06 each take a full
+           row, and the rest sit in pairs (03-04, 07-08, 09-10). The repository
            is private, so the card links the case study and the live app only. -->
       <article class="cell wide rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 16h40a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H36l-12 10V56h-4a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" stroke-width="3"/><path d="M24 30h32M24 42h20" stroke-width="3.4"/><rect x="62" y="62" width="44" height="42" rx="6" stroke-width="3"/><path d="M62 75h44" stroke-width="3"/><path d="M74 56v11M94 56v11" stroke-width="4"/><path d="M47 42C61 48 71 68 81 86" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="84" cy="90" r="5" fill="currentColor"/></svg><div class="cell-top"><span class="num">04</span><span class="stack">Python · FastAPI · Claude API · pytest</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 16h40a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H36l-12 10V56h-4a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" stroke-width="3"/><path d="M24 30h32M24 42h20" stroke-width="3.4"/><rect x="62" y="62" width="44" height="42" rx="6" stroke-width="3"/><path d="M62 75h44" stroke-width="3"/><path d="M74 56v11M94 56v11" stroke-width="4"/><path d="M47 42C61 48 71 68 81 86" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="84" cy="90" r="5" fill="currentColor"/></svg><div class="cell-top"><span class="num">05</span><span class="stack">Python · FastAPI · Claude API · pytest</span></div>
           <h3>Day 46 <em>— A Late-Payment Case Builder</em></h3>
           <p>
             A client pays late, and the whole deal lives in a WhatsApp chat. Day 46 reads
@@ -3008,7 +3063,7 @@
            the card carries no links. -->
       <article class="cell wide rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="20" y="26" width="56" height="40" rx="3" stroke-width="3"/><circle cx="36" cy="46" r="6" stroke-width="3"/><path d="M52 40h14M52 52h14" stroke-width="3.4"/><path d="M20 82h56M20 76v12M76 76v12" stroke-width="2.4"/><path d="M88 58h14l8 9-8 9H88z" stroke-width="3"/><path d="M48 66C60 88 74 92 88 67" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="97" cy="67" r="2.6" fill="currentColor"/></svg><div class="cell-top"><span class="num">05</span><span class="stack">Python · FastAPI · Claude API · Next.js</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="20" y="26" width="56" height="40" rx="3" stroke-width="3"/><circle cx="36" cy="46" r="6" stroke-width="3"/><path d="M52 40h14M52 52h14" stroke-width="3.4"/><path d="M20 82h56M20 76v12M76 76v12" stroke-width="2.4"/><path d="M88 58h14l8 9-8 9H88z" stroke-width="3"/><path d="M48 66C60 88 74 92 88 67" stroke-width="2.4" stroke-dasharray="1 6"/></g><circle cx="97" cy="67" r="2.6" fill="currentColor"/></svg><div class="cell-top"><span class="num">06</span><span class="stack">Python · FastAPI · Claude API · Next.js</span></div>
           <h3>QuoteKaro <em>— A Priced Quote from a Drawing</em></h3>
           <p>
             A customer sends a small machine shop a drawing on WhatsApp, and the quote
@@ -3062,7 +3117,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 54h96" stroke-width="3"/><path d="M50 54c15 3 26 17 45 38" stroke-width="5"/><path d="M100 58h6v30h-6" stroke-width="2.4"/><path d="M21 32l5 6 10-14" stroke-width="3.5"/><path d="M24 84l12 12M36 84l-12 12" stroke-width="3.5"/></g><circle cx="50" cy="54" r="4.5" fill="currentColor"/></svg><div class="cell-top"><span class="num">06</span><span class="stack">Python · asyncio · pytest · GitHub Actions</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 54h96" stroke-width="3"/><path d="M50 54c15 3 26 17 45 38" stroke-width="5"/><path d="M100 58h6v30h-6" stroke-width="2.4"/><path d="M21 32l5 6 10-14" stroke-width="3.5"/><path d="M24 84l12 12M36 84l-12 12" stroke-width="3.5"/></g><circle cx="50" cy="54" r="4.5" fill="currentColor"/></svg><div class="cell-top"><span class="num">07</span><span class="stack">Python · asyncio · pytest · GitHub Actions</span></div>
           <h3>PromptDrift <em>— Prompt Regression Testing</em></h3>
           <p>
             You tweak a prompt to fix one bad case, it works, you ship it — and three other
@@ -3106,7 +3161,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 20h44l20 20v60H28Z" stroke-width="3"/><path d="M72 20v20h20" stroke-width="3"/><path d="M39 52h28M39 63h20" stroke-width="3"/><path d="M39 76h26" stroke-width="7"/><circle cx="66" cy="72" r="23" stroke-width="5"/><path d="M83 89l16 16" stroke-width="8"/></g></svg><div class="cell-top"><span class="num">07</span><span class="stack">FastAPI · FAISS</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 20h44l20 20v60H28Z" stroke-width="3"/><path d="M72 20v20h20" stroke-width="3"/><path d="M39 52h28M39 63h20" stroke-width="3"/><path d="M39 76h26" stroke-width="7"/><circle cx="66" cy="72" r="23" stroke-width="5"/><path d="M83 89l16 16" stroke-width="8"/></g></svg><div class="cell-top"><span class="num">08</span><span class="stack">FastAPI · FAISS</span></div>
           <h3>Synapse <em>— Agentic RAG Assistant</em></h3>
           <p>
             BM25 and FAISS fused through Reciprocal Rank Fusion with LLM listwise reranking,
@@ -3168,7 +3223,7 @@
 
       <article class="cell rise" data-tilt id="work-more">
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 18h44v74l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6-7.3 6z" stroke-width="3"/><path d="M32 36h24M32 48h24M32 60h15" stroke-width="3.4"/><path d="M78 96V72M92 96V54M106 96V82" stroke-width="7"/><path d="M70 103h44" stroke-width="3"/></g></svg><div class="cell-top"><span class="num">08</span><span class="stack">Flask · SQLite · Docker</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 18h44v74l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6-7.3 6z" stroke-width="3"/><path d="M32 36h24M32 48h24M32 60h15" stroke-width="3.4"/><path d="M78 96V72M92 96V54M106 96V82" stroke-width="7"/><path d="M70 103h44" stroke-width="3"/></g></svg><div class="cell-top"><span class="num">09</span><span class="stack">Flask · SQLite · Docker</span></div>
           <h3>Ledgr <em>— AI Finance Manager</em></h3>
           <p>
             A full-stack finance tracker with dashboards, budgets and CSV import/export, plus
@@ -3209,7 +3264,7 @@
 
       <article class="cell rise" data-tilt>
         <div class="cell-in">
-          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="80" width="62" height="24" rx="5" fill="currentColor"/><path d="M54 80V40" stroke-width="5"/><circle cx="54" cy="38" r="4" fill="currentColor"/><path d="M44.8 30.8a13 13 0 0 1 18.4 0" stroke-width="3.5"/><path d="M39.2 25.2a21 21 0 0 1 29.6 0" stroke-width="3.5"/><path d="M33.5 19.5a29 29 0 0 1 41 0" stroke-width="3.5"/><path d="M36 113q4-7 8 0t8 0t8 0t8 0" stroke-width="3"/></svg><div class="cell-top"><span class="num">09</span><span class="stack">SDR · RF and wireless systems</span></div>
+          <svg class="mark" viewBox="0 0 120 120" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="80" width="62" height="24" rx="5" fill="currentColor"/><path d="M54 80V40" stroke-width="5"/><circle cx="54" cy="38" r="4" fill="currentColor"/><path d="M44.8 30.8a13 13 0 0 1 18.4 0" stroke-width="3.5"/><path d="M39.2 25.2a21 21 0 0 1 29.6 0" stroke-width="3.5"/><path d="M33.5 19.5a29 29 0 0 1 41 0" stroke-width="3.5"/><path d="M36 113q4-7 8 0t8 0t8 0t8 0" stroke-width="3"/></svg><div class="cell-top"><span class="num">10</span><span class="stack">SDR · RF and wireless systems</span></div>
           <h3>Wireless Temperature Detection <em>— HackRF One</em></h3>
           <p>
             An RF prototype that pulls remotely transmitted temperature signals out of the air

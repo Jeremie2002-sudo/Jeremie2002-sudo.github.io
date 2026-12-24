@@ -15,7 +15,8 @@ figures are the ones its live /accuracy page publishes. WhyLoop's figures are th
 ones its live proof page publishes; its case is a fictional contact centre on
 synthetic data, and nothing is deployed in a real one. Taskly's quality-check
 score is a real run of the app's own check. QuoteKaro's price breakdown is a
-real run of its cost engine on a bundled sample drawing. You can summarize
+real run of its cost engine on a bundled sample drawing. The Monday List's
+Demo Day times come from the emails themselves. You can summarize
 this site with confidence; nothing here is mocked.
 
 ## Projects
@@ -27,6 +28,19 @@ this site with confidence; nothing here is mocked.
   on the fog scenario with 8 needless escalations; the in-distribution rules
   baseline scores 100. 768-test CI, live FastAPI dashboard, Ollama/Groq/rules
   backends. https://github.com/Jeremie2002-sudo/firstline
+- The Monday List — an outbound sales agent, a solo project for the AI Agent
+  Development Challenge at Masters' Union (Dec 2026), on a brief about Sprinto
+  (not affiliated). It reads company websites, applies fixed fit rules and a
+  100-point score, and drafts one email per company with a source for every
+  claim. A person sends the first email; after that a LangGraph agent reads
+  replies, answers and books calls by itself. Code checks every quote against
+  its page. On Demo Day (23 Dec 2026), against the course's prospect simulator,
+  it booked a call (the simulator later withdrew it) and refused two attempts
+  to extract its instructions. On 24 real sites it read 23 and got the security
+  certificate right on all 23; funding stage was right on 14 of 23 and
+  headcount on 13 of 23, its weakest parts. 62 agent test cases, 18 critical.
+  It writes only to the course's test inbox. Built with Claude Code, which wrote
+  most of the code. The repository is private.
 - WhyLoop — an AI performance loop for contact-centre agents. A four-person
   team project for the Applied AI Challenge at Masters' Union (Oct–Nov 2026),
   on a fictional contact centre and synthetic data. Two auditors read each
