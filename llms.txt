@@ -40,7 +40,8 @@ this site with confidence; nothing here is mocked.
   certificate right on all 23; funding stage was right on 14 of 23 and
   headcount on 13 of 23, its weakest parts. 62 agent test cases, 18 critical.
   It writes only to the course's test inbox. Built with Claude Code, which wrote
-  most of the code. The repository is private.
+  most of the code. Live, watch-only:
+  https://monday-list-production.up.railway.app (the repository is private).
 - WhyLoop — an AI performance loop for contact-centre agents. A four-person
   team project for the Applied AI Challenge at Masters' Union (Oct–Nov 2026),
   on a fictional contact centre and synthetic data. Two auditors read each
@@ -137,7 +138,9 @@ this site with confidence; nothing here is mocked.
 - /notes.html — Field notes: short essays on measuring AI systems (crash-testing
   small models, prompt regression under non-determinism, grounding via
   tool-calling), plus a colophon on how this site itself works.
-- Live demos: FirstLine https://firstline-oxqj.onrender.com · WhyLoop
+- Live demos: The Monday List
+  https://monday-list-production.up.railway.app · FirstLine
+  https://firstline-oxqj.onrender.com · WhyLoop
   https://whyloop-three.vercel.app · Taskly https://life-inbox-1.vercel.app ·
   Day 46 https://day46.onrender.com · Synapse
   https://synapse-3zxr.onrender.com · Ledgr https://ai-finance-manager-wh10.onrender.com
