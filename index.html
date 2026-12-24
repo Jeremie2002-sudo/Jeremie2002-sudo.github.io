@@ -2433,6 +2433,19 @@
     .mdl-lbl i, .mdl-lbl .l { display: none; }
     .mdl-lbl .s { display: inline; }
   }
+  /* Touch screens: no live blurs, no blend layer. Each one makes the GPU
+     re-read what lies beneath it on every scrolled frame. Slightly more
+     solid grounds stand in for the frost. */
+  @media (pointer: coarse) {
+    nav, .theme, #voytag, .hero-act a, .wf-write input, .cell-in, .skill,
+    .skyline, .mdl-hold, .mdl-bp { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    nav { background: rgb(var(--ground-rgb) / .95); }
+    .theme { background: rgb(var(--ground-rgb) / .88); }
+    :root:not([data-theme="light"]) .cell-in, :root:not([data-theme="light"]) .skill { background-color: rgb(var(--ground-rgb) / .5); }
+    .grain { mix-blend-mode: normal; }
+    .rise { filter: none; }
+    .mdl-live .mdl-beat { filter: none; }
+  }
   @media print {
     .mdl-live, .mdl-still { height: auto; }
     .mdl-live .mdl-stage, .mdl-still .mdl-stage { position: static; height: auto; }
@@ -2762,7 +2775,7 @@
           addEventListener("pageshow", function (e) { if (e.persisted) mark(true); });
           document.addEventListener("visibilitychange", function () { mark(!document.hidden); });
         }
-        import("./model.js?v=7").then(function (m) { return m.start(sec, { still: still, lite: lite }); })
+        import("./model.js?v=8").then(function (m) { return m.start(sec, { still: still, lite: lite }); })
           .then(function (api) { window.__model = api; })
           .catch(function (e) { mark(false); sec.classList.remove("mdl-live", "mdl-still"); console.warn("model:", e); });
       }
@@ -5604,6 +5617,19 @@
     var wfLayer = document.getElementById("wf-layer");
     var ticking = false;
 
+    /* The accent tokens sit on the root, so one write restyles the whole
+       document. A mouse wheel can afford that every frame; a phone mid-
+       flick cannot, and the hue moves too slowly for anyone to see it
+       land six times a second instead of a hundred and twenty. */
+    var touch = matchMedia("(pointer: coarse)").matches, paintDue = 0;
+    function paint() {
+      paintDue = 0;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      window.__paintPalette(max > 0 ? scrollY / max : 0);
+      if (window.__refreshMotes) window.__refreshMotes();
+      if (window.__shaderTint) window.__shaderTint();
+    }
+
     function update() {
       var max = document.documentElement.scrollHeight - innerHeight;
       var k = max > 0 ? scrollY / max : 0;
@@ -5613,9 +5639,8 @@
       /* Walk the accent trio through the spectrum with the scroll. One
          write, and everything keyed to those tokens follows. */
       if (!reduced && window.__paintPalette) {
-        window.__paintPalette(k);
-        if (window.__refreshMotes) window.__refreshMotes();
-        if (window.__shaderTint) window.__shaderTint();
+        if (!touch) paint();
+        else if (!paintDue) paintDue = setTimeout(paint, 160);
       }
 
       var h = hero.offsetHeight || 1;
@@ -6132,11 +6157,19 @@
     var tiles = document.querySelectorAll(".cell, .skill, .metric");
     var closerEl = document.querySelector(".closer");
     var journeys = document.querySelectorAll(".grad, .vig");
+    function put(el, name, v) {
+      if (el[name] !== v) { el[name] = v; el.style.setProperty(name, v); }
+    }
 
     function update() {
       ticking = false;
-      var doc = document.documentElement;
+      /* Measure first, write after. Mixing the two made the browser redo
+         its layout once per figure on every scroll frame. */
+      var doc = document.documentElement, j, i;
       var sp = scrollY / Math.max(1, doc.scrollHeight - innerHeight);
+      var jr = [], lr = [];
+      if (!reduced) for (j = 0; j < journeys.length; j++) jr.push(journeys[j].getBoundingClientRect());
+      for (i = 0; i < lists.length; i++) lr.push(lists[i].getBoundingClientRect());
       if (sp < 0) sp = 0; else if (sp > 1) sp = 1;
       /* The dial: page progress mapped onto the FM band, 87.5 to 108.0.
          Same scroll tick as the pulse — one listener for everything. */
@@ -6168,13 +6201,13 @@
          Skipped under reduced motion; the CSS defaults hold the finished
          poses. */
       if (!reduced) {
-        for (var j = 0; j < journeys.length; j++) {
-          var gr = journeys[j].getBoundingClientRect();
+        for (j = 0; j < journeys.length; j++) {
+          var gr = jr[j];
           var gp = (innerHeight * .92 - gr.top) / (innerHeight * .5);
           if (gp < 0) gp = 0; else if (gp > 1) gp = 1;
-          journeys[j].style.setProperty("--vp", gp.toFixed(3));
+          put(journeys[j], "--vp", gp.toFixed(3));
           /* Arrival threshold — currently only the Genpact door listens. */
-          journeys[j].classList[gp > .95 ? "add" : "remove"]("arrived");
+          journeys[j].classList.toggle("arrived", gp > .95);
           /* The ISS nameplate yields to any vignette it would cross —
              the label zone reaches ~180px left of the satellite and a
              little below it. */
@@ -6191,14 +6224,14 @@
       }
       if (voytagEl) voytagEl.style.opacity = labelHit ? "0" : "";
       var anchor = innerHeight * .42;
-      for (var i = 0; i < lists.length; i++) {
-        var r = lists[i].getBoundingClientRect();
+      for (i = 0; i < lists.length; i++) {
+        var r = lr[i];
         var p = (anchor - r.top) / r.height;
         var pc = p < 0 ? 0 : p > 1 ? 1 : p;
         /* Presence ramps over the first and last sixth of the journey. */
         var a = p <= 0 || p >= 1 ? 0 : Math.min(1, Math.min(p, 1 - p) * 6);
-        lists[i].style.setProperty("--py", pc.toFixed(4));
-        lists[i].style.setProperty("--pa", a.toFixed(3));
+        put(lists[i], "--py", pc.toFixed(4));
+        put(lists[i], "--pa", a.toFixed(3));
       }
     }
 

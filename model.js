@@ -924,7 +924,7 @@ export async function start(section, opts) {
     fpsT += dt; fpsN++;
     if (fpsT < 2) return;
     const fps = fpsN / fpsT; fpsT = 0; fpsN = 0;
-    if (fps >= 30) { lowRuns = 0; return; }
+    if (fps >= (LITE ? 48 : 30)) { lowRuns = 0; return; }
     if (++lowRuns < 2) return;                 /* two slow windows in a row */
     lowRuns = 0;
     if (q < DPRS.length - 1) { q++; resize(); }
@@ -990,7 +990,8 @@ export async function start(section, opts) {
   /* ================= the loop: one clock drives everything ========== */
   const cur = sampleCues(0, {}), tgt = {};
   const v3 = new THREE.Vector3(), envRot = { x: 0, y: 0 };
-  let phase = 0, passes = 1, stage6 = -1;
+  let phase = 0, passes = 1, stage6 = -1, lastPose = "";
+  if (LITE) { renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; }
 
   function progress() {
     if (still) return 0;
@@ -1174,6 +1175,12 @@ export async function start(section, opts) {
     explode(cur.ex);
     layoutNet(cur.nex);
     netShow(cur.net);
+    /* The light never moves, so on a phone the shadows are redrawn only
+       while the parts do: that is a second pass over the whole scene. */
+    if (LITE) {
+      const pose = `${cur.ex.toFixed(3)} ${cur.nex.toFixed(3)} ${cur.net.toFixed(3)} ${bp}`;
+      renderer.shadowMap.needsUpdate = pose !== lastPose; lastPose = pose;
+    }
 
     /* the studio turns with the cursor */
     envRot.x += (ptr.y * .45 - envRot.x) * k; envRot.y += (-ptr.x * .8 - envRot.y) * k;
