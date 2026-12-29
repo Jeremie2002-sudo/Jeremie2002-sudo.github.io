@@ -7663,5 +7663,8 @@
   requestAnimationFrame(function () { document.documentElement.classList.add("lit"); });
 })();
 </script>
+<!-- The site's assistant. Hidden until data-endpoint holds the address of the
+     Worker in chat-worker/ (see its README); on localhost it uses port 8787. -->
+<script src="chat.js?v=7" defer data-endpoint="https://dja-chat.jerryanand10.workers.dev"></script>
 </body>
 </html>

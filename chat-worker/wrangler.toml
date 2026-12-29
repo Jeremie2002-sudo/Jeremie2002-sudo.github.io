@@ -1,0 +1,20 @@
+# Only needed if you deploy from a terminal with `npx wrangler deploy`.
+# Deploying by pasting worker.js into the Cloudflare dashboard needs none of this.
+name = "dja-chat"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://davidjeremieanand.com,https://www.davidjeremieanand.com"
+SITE_URL = "https://davidjeremieanand.com"
+MODEL = "openai/gpt-oss-20b"
+
+# The key is a secret, never a var:  npx wrangler secret put GROQ_API_KEY
+
+# Optional: a tighter per-address limit (needs Wrangler 4.36 or later).
+# [[ratelimits]]
+# name = "LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 6
+#   period = 60
